@@ -1,0 +1,1329 @@
+{
+ "note": "M1-A4 W4p vs pyGSTi bitmask_frontier_search",
+ "rows": [
+  {
+   "patch": "d3_at_q10_7",
+   "n": 16,
+   "k": 50000,
+   "equal": true,
+   "only_ours": [],
+   "only_pygsti": [],
+   "events": {
+    "1": 16,
+    "2": 74,
+    "3": 114,
+    "4": 72,
+    "5": 12
+   },
+   "levels": [
+    {
+     "level": "L1",
+     "n_requested": 16,
+     "n_new": 16,
+     "mean_weight": 1.0,
+     "weight_hist": {
+      "1": 16
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L2",
+     "n_requested": 136,
+     "n_new": 120,
+     "mean_weight": 2.0,
+     "weight_hist": {
+      "2": 120
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L3",
+     "n_requested": 479,
+     "n_new": 344,
+     "mean_weight": 3.0,
+     "weight_hist": {
+      "3": 344
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L4",
+     "n_requested": 943,
+     "n_new": 486,
+     "mean_weight": 3.8518518518518516,
+     "weight_hist": {
+      "3": 72,
+      "4": 414
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L5",
+     "n_requested": 1099,
+     "n_new": 295,
+     "mean_weight": 4.5728813559322035,
+     "weight_hist": {
+      "3": 12,
+      "4": 102,
+      "5": 181
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L6",
+     "n_requested": 656,
+     "n_new": 75,
+     "mean_weight": 5.0,
+     "weight_hist": {
+      "4": 20,
+      "5": 35,
+      "6": 20
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "fit",
+     "n_requested": 334,
+     "n_new": 0,
+     "mean_weight": 0.0,
+     "weight_hist": {},
+     "n_moments": 0,
+     "n_rewritten": 0
+    }
+   ],
+   "alive": [
+    {
+     "level": 1,
+     "candidates": 16,
+     "alive": 16
+    },
+    {
+     "level": 2,
+     "candidates": 120,
+     "alive": 74
+    },
+    {
+     "level": 3,
+     "candidates": 344,
+     "alive": 114
+    },
+    {
+     "level": 4,
+     "candidates": 414,
+     "alive": 72
+    },
+    {
+     "level": 5,
+     "candidates": 181,
+     "alive": 12
+    },
+    {
+     "level": 6,
+     "candidates": 20,
+     "alive": 0
+    }
+   ],
+   "t_w4p": 0.09665880099782953,
+   "t_pygsti_search": 0.144549229000404
+  },
+  {
+   "patch": "d3_at_q2_7",
+   "n": 16,
+   "k": 50000,
+   "equal": true,
+   "only_ours": [],
+   "only_pygsti": [],
+   "events": {
+    "1": 16,
+    "2": 86,
+    "3": 163,
+    "4": 118,
+    "5": 39,
+    "6": 4
+   },
+   "levels": [
+    {
+     "level": "L1",
+     "n_requested": 16,
+     "n_new": 16,
+     "mean_weight": 1.0,
+     "weight_hist": {
+      "1": 16
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L2",
+     "n_requested": 136,
+     "n_new": 120,
+     "mean_weight": 2.0,
+     "weight_hist": {
+      "2": 120
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L3",
+     "n_requested": 557,
+     "n_new": 422,
+     "mean_weight": 3.0,
+     "weight_hist": {
+      "3": 422
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L4",
+     "n_requested": 1116,
+     "n_new": 574,
+     "mean_weight": 3.9878048780487805,
+     "weight_hist": {
+      "3": 7,
+      "4": 567
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L5",
+     "n_requested": 1430,
+     "n_new": 449,
+     "mean_weight": 4.630289532293987,
+     "weight_hist": {
+      "3": 14,
+      "4": 138,
+      "5": 297
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L6",
+     "n_requested": 1239,
+     "n_new": 240,
+     "mean_weight": 5.245833333333334,
+     "weight_hist": {
+      "4": 24,
+      "5": 133,
+      "6": 83
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L7",
+     "n_requested": 455,
+     "n_new": 38,
+     "mean_weight": 5.7368421052631575,
+     "weight_hist": {
+      "4": 2,
+      "5": 12,
+      "6": 18,
+      "7": 6
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "fit",
+     "n_requested": 460,
+     "n_new": 0,
+     "mean_weight": 0.0,
+     "weight_hist": {},
+     "n_moments": 0,
+     "n_rewritten": 0
+    }
+   ],
+   "alive": [
+    {
+     "level": 1,
+     "candidates": 16,
+     "alive": 16
+    },
+    {
+     "level": 2,
+     "candidates": 120,
+     "alive": 86
+    },
+    {
+     "level": 3,
+     "candidates": 422,
+     "alive": 163
+    },
+    {
+     "level": 4,
+     "candidates": 567,
+     "alive": 118
+    },
+    {
+     "level": 5,
+     "candidates": 297,
+     "alive": 39
+    },
+    {
+     "level": 6,
+     "candidates": 83,
+     "alive": 4
+    },
+    {
+     "level": 7,
+     "candidates": 6,
+     "alive": 0
+    }
+   ],
+   "t_w4p": 0.0647453899946413,
+   "t_pygsti_search": 0.18425548199593322
+  },
+  {
+   "patch": "d3_at_q4_5",
+   "n": 16,
+   "k": 50000,
+   "equal": true,
+   "only_ours": [],
+   "only_pygsti": [],
+   "events": {
+    "1": 16,
+    "2": 86,
+    "3": 153,
+    "4": 106,
+    "5": 27,
+    "6": 6
+   },
+   "levels": [
+    {
+     "level": "L1",
+     "n_requested": 16,
+     "n_new": 16,
+     "mean_weight": 1.0,
+     "weight_hist": {
+      "1": 16
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L2",
+     "n_requested": 136,
+     "n_new": 120,
+     "mean_weight": 2.0,
+     "weight_hist": {
+      "2": 120
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L3",
+     "n_requested": 571,
+     "n_new": 435,
+     "mean_weight": 3.0,
+     "weight_hist": {
+      "3": 435
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L4",
+     "n_requested": 1146,
+     "n_new": 594,
+     "mean_weight": 3.951178451178451,
+     "weight_hist": {
+      "3": 29,
+      "4": 565
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L5",
+     "n_requested": 1494,
+     "n_new": 481,
+     "mean_weight": 4.609147609147609,
+     "weight_hist": {
+      "3": 21,
+      "4": 146,
+      "5": 314
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L6",
+     "n_requested": 1011,
+     "n_new": 164,
+     "mean_weight": 5.182926829268292,
+     "weight_hist": {
+      "3": 1,
+      "4": 24,
+      "5": 83,
+      "6": 56
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L7",
+     "n_requested": 503,
+     "n_new": 60,
+     "mean_weight": 5.666666666666667,
+     "weight_hist": {
+      "4": 3,
+      "5": 22,
+      "6": 27,
+      "7": 8
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "fit",
+     "n_requested": 428,
+     "n_new": 0,
+     "mean_weight": 0.0,
+     "weight_hist": {},
+     "n_moments": 0,
+     "n_rewritten": 0
+    }
+   ],
+   "alive": [
+    {
+     "level": 1,
+     "candidates": 16,
+     "alive": 16
+    },
+    {
+     "level": 2,
+     "candidates": 120,
+     "alive": 86
+    },
+    {
+     "level": 3,
+     "candidates": 435,
+     "alive": 153
+    },
+    {
+     "level": 4,
+     "candidates": 565,
+     "alive": 106
+    },
+    {
+     "level": 5,
+     "candidates": 314,
+     "alive": 27
+    },
+    {
+     "level": 6,
+     "candidates": 56,
+     "alive": 6
+    },
+    {
+     "level": 7,
+     "candidates": 8,
+     "alive": 0
+    }
+   ],
+   "t_w4p": 0.06614908900519367,
+   "t_pygsti_search": 0.1641763820007327
+  },
+  {
+   "patch": "d3_at_q4_9",
+   "n": 16,
+   "k": 50000,
+   "equal": true,
+   "only_ours": [],
+   "only_pygsti": [],
+   "events": {
+    "1": 16,
+    "2": 69,
+    "3": 108,
+    "4": 72,
+    "5": 16,
+    "6": 2
+   },
+   "levels": [
+    {
+     "level": "L1",
+     "n_requested": 16,
+     "n_new": 16,
+     "mean_weight": 1.0,
+     "weight_hist": {
+      "1": 16
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L2",
+     "n_requested": 136,
+     "n_new": 120,
+     "mean_weight": 2.0,
+     "weight_hist": {
+      "2": 120
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L3",
+     "n_requested": 476,
+     "n_new": 340,
+     "mean_weight": 3.0,
+     "weight_hist": {
+      "3": 340
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L4",
+     "n_requested": 972,
+     "n_new": 504,
+     "mean_weight": 3.878968253968254,
+     "weight_hist": {
+      "3": 61,
+      "4": 443
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L5",
+     "n_requested": 1243,
+     "n_new": 385,
+     "mean_weight": 4.561038961038961,
+     "weight_hist": {
+      "3": 25,
+      "4": 119,
+      "5": 241
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L6",
+     "n_requested": 959,
+     "n_new": 136,
+     "mean_weight": 5.213235294117647,
+     "weight_hist": {
+      "3": 2,
+      "4": 18,
+      "5": 65,
+      "6": 51
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L7",
+     "n_requested": 491,
+     "n_new": 24,
+     "mean_weight": 5.916666666666667,
+     "weight_hist": {
+      "5": 8,
+      "6": 10,
+      "7": 6
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "fit",
+     "n_requested": 334,
+     "n_new": 0,
+     "mean_weight": 0.0,
+     "weight_hist": {},
+     "n_moments": 0,
+     "n_rewritten": 0
+    }
+   ],
+   "alive": [
+    {
+     "level": 1,
+     "candidates": 16,
+     "alive": 16
+    },
+    {
+     "level": 2,
+     "candidates": 120,
+     "alive": 69
+    },
+    {
+     "level": 3,
+     "candidates": 340,
+     "alive": 108
+    },
+    {
+     "level": 4,
+     "candidates": 443,
+     "alive": 72
+    },
+    {
+     "level": 5,
+     "candidates": 241,
+     "alive": 16
+    },
+    {
+     "level": 6,
+     "candidates": 51,
+     "alive": 2
+    },
+    {
+     "level": 7,
+     "candidates": 6,
+     "alive": 0
+    }
+   ],
+   "t_w4p": 0.054131306998897344,
+   "t_pygsti_search": 0.1236835479940055
+  },
+  {
+   "patch": "d3_at_q6_11",
+   "n": 16,
+   "k": 50000,
+   "equal": true,
+   "only_ours": [],
+   "only_pygsti": [],
+   "events": {
+    "1": 16,
+    "2": 91,
+    "3": 190,
+    "4": 140,
+    "5": 42,
+    "6": 4
+   },
+   "levels": [
+    {
+     "level": "L1",
+     "n_requested": 16,
+     "n_new": 16,
+     "mean_weight": 1.0,
+     "weight_hist": {
+      "1": 16
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L2",
+     "n_requested": 136,
+     "n_new": 120,
+     "mean_weight": 2.0,
+     "weight_hist": {
+      "2": 120
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L3",
+     "n_requested": 583,
+     "n_new": 448,
+     "mean_weight": 3.0,
+     "weight_hist": {
+      "3": 448
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L4",
+     "n_requested": 1308,
+     "n_new": 727,
+     "mean_weight": 3.9793672627235215,
+     "weight_hist": {
+      "3": 15,
+      "4": 712
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L5",
+     "n_requested": 1622,
+     "n_new": 519,
+     "mean_weight": 4.672447013487476,
+     "weight_hist": {
+      "3": 21,
+      "4": 128,
+      "5": 370
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L6",
+     "n_requested": 1359,
+     "n_new": 237,
+     "mean_weight": 5.265822784810126,
+     "weight_hist": {
+      "4": 27,
+      "5": 120,
+      "6": 90
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L7",
+     "n_requested": 271,
+     "n_new": 7,
+     "mean_weight": 6.428571428571429,
+     "weight_hist": {
+      "6": 4,
+      "7": 3
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "fit",
+     "n_requested": 512,
+     "n_new": 0,
+     "mean_weight": 0.0,
+     "weight_hist": {},
+     "n_moments": 0,
+     "n_rewritten": 0
+    }
+   ],
+   "alive": [
+    {
+     "level": 1,
+     "candidates": 16,
+     "alive": 16
+    },
+    {
+     "level": 2,
+     "candidates": 120,
+     "alive": 91
+    },
+    {
+     "level": 3,
+     "candidates": 448,
+     "alive": 190
+    },
+    {
+     "level": 4,
+     "candidates": 712,
+     "alive": 140
+    },
+    {
+     "level": 5,
+     "candidates": 370,
+     "alive": 42
+    },
+    {
+     "level": 6,
+     "candidates": 90,
+     "alive": 4
+    },
+    {
+     "level": 7,
+     "candidates": 3,
+     "alive": 0
+    }
+   ],
+   "t_w4p": 0.07407160200091312,
+   "t_pygsti_search": 0.16077244399639312
+  },
+  {
+   "patch": "d3_at_q6_3",
+   "n": 16,
+   "k": 50000,
+   "equal": true,
+   "only_ours": [],
+   "only_pygsti": [],
+   "events": {
+    "1": 16,
+    "2": 82,
+    "3": 129,
+    "4": 65,
+    "5": 16,
+    "6": 4
+   },
+   "levels": [
+    {
+     "level": "L1",
+     "n_requested": 16,
+     "n_new": 16,
+     "mean_weight": 1.0,
+     "weight_hist": {
+      "1": 16
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L2",
+     "n_requested": 136,
+     "n_new": 120,
+     "mean_weight": 2.0,
+     "weight_hist": {
+      "2": 120
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L3",
+     "n_requested": 541,
+     "n_new": 405,
+     "mean_weight": 3.0,
+     "weight_hist": {
+      "3": 405
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L4",
+     "n_requested": 1118,
+     "n_new": 583,
+     "mean_weight": 3.9313893653516296,
+     "weight_hist": {
+      "3": 40,
+      "4": 543
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L5",
+     "n_requested": 1258,
+     "n_new": 354,
+     "mean_weight": 4.6525423728813555,
+     "weight_hist": {
+      "3": 9,
+      "4": 105,
+      "5": 240
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L6",
+     "n_requested": 949,
+     "n_new": 177,
+     "mean_weight": 5.028248587570621,
+     "weight_hist": {
+      "3": 4,
+      "4": 37,
+      "5": 86,
+      "6": 50
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L7",
+     "n_requested": 527,
+     "n_new": 74,
+     "mean_weight": 5.486486486486487,
+     "weight_hist": {
+      "4": 8,
+      "5": 30,
+      "6": 28,
+      "7": 8
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "fit",
+     "n_requested": 350,
+     "n_new": 0,
+     "mean_weight": 0.0,
+     "weight_hist": {},
+     "n_moments": 0,
+     "n_rewritten": 0
+    }
+   ],
+   "alive": [
+    {
+     "level": 1,
+     "candidates": 16,
+     "alive": 16
+    },
+    {
+     "level": 2,
+     "candidates": 120,
+     "alive": 82
+    },
+    {
+     "level": 3,
+     "candidates": 405,
+     "alive": 129
+    },
+    {
+     "level": 4,
+     "candidates": 543,
+     "alive": 65
+    },
+    {
+     "level": 5,
+     "candidates": 240,
+     "alive": 16
+    },
+    {
+     "level": 6,
+     "candidates": 50,
+     "alive": 4
+    },
+    {
+     "level": 7,
+     "candidates": 8,
+     "alive": 0
+    }
+   ],
+   "t_w4p": 0.05914740899606841,
+   "t_pygsti_search": 0.1375616369987256
+  },
+  {
+   "patch": "d3_at_q6_7",
+   "n": 16,
+   "k": 50000,
+   "equal": true,
+   "only_ours": [],
+   "only_pygsti": [],
+   "events": {
+    "1": 16,
+    "2": 78,
+    "3": 119,
+    "4": 68,
+    "5": 17,
+    "6": 5
+   },
+   "levels": [
+    {
+     "level": "L1",
+     "n_requested": 16,
+     "n_new": 16,
+     "mean_weight": 1.0,
+     "weight_hist": {
+      "1": 16
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L2",
+     "n_requested": 136,
+     "n_new": 120,
+     "mean_weight": 2.0,
+     "weight_hist": {
+      "2": 120
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L3",
+     "n_requested": 521,
+     "n_new": 386,
+     "mean_weight": 3.0,
+     "weight_hist": {
+      "3": 386
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L4",
+     "n_requested": 1022,
+     "n_new": 502,
+     "mean_weight": 3.9382470119521913,
+     "weight_hist": {
+      "3": 31,
+      "4": 471
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L5",
+     "n_requested": 1143,
+     "n_new": 311,
+     "mean_weight": 4.610932475884244,
+     "weight_hist": {
+      "3": 12,
+      "4": 97,
+      "5": 202
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L6",
+     "n_requested": 947,
+     "n_new": 207,
+     "mean_weight": 4.956521739130435,
+     "weight_hist": {
+      "3": 8,
+      "4": 47,
+      "5": 98,
+      "6": 54
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L7",
+     "n_requested": 647,
+     "n_new": 123,
+     "mean_weight": 5.341463414634147,
+     "weight_hist": {
+      "4": 20,
+      "5": 52,
+      "6": 40,
+      "7": 11
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "fit",
+     "n_requested": 345,
+     "n_new": 0,
+     "mean_weight": 0.0,
+     "weight_hist": {},
+     "n_moments": 0,
+     "n_rewritten": 0
+    }
+   ],
+   "alive": [
+    {
+     "level": 1,
+     "candidates": 16,
+     "alive": 16
+    },
+    {
+     "level": 2,
+     "candidates": 120,
+     "alive": 78
+    },
+    {
+     "level": 3,
+     "candidates": 386,
+     "alive": 119
+    },
+    {
+     "level": 4,
+     "candidates": 471,
+     "alive": 68
+    },
+    {
+     "level": 5,
+     "candidates": 202,
+     "alive": 17
+    },
+    {
+     "level": 6,
+     "candidates": 54,
+     "alive": 5
+    },
+    {
+     "level": 7,
+     "candidates": 11,
+     "alive": 0
+    }
+   ],
+   "t_w4p": 0.062208532996010035,
+   "t_pygsti_search": 0.13734003699937603
+  },
+  {
+   "patch": "d3_at_q8_5",
+   "n": 16,
+   "k": 50000,
+   "equal": true,
+   "only_ours": [],
+   "only_pygsti": [],
+   "events": {
+    "1": 16,
+    "2": 81,
+    "3": 150,
+    "4": 118,
+    "5": 45,
+    "6": 7
+   },
+   "levels": [
+    {
+     "level": "L1",
+     "n_requested": 16,
+     "n_new": 16,
+     "mean_weight": 1.0,
+     "weight_hist": {
+      "1": 16
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L2",
+     "n_requested": 136,
+     "n_new": 120,
+     "mean_weight": 2.0,
+     "weight_hist": {
+      "2": 120
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L3",
+     "n_requested": 528,
+     "n_new": 393,
+     "mean_weight": 3.0,
+     "weight_hist": {
+      "3": 393
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L4",
+     "n_requested": 1085,
+     "n_new": 576,
+     "mean_weight": 3.953125,
+     "weight_hist": {
+      "3": 27,
+      "4": 549
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L5",
+     "n_requested": 1408,
+     "n_new": 454,
+     "mean_weight": 4.744493392070485,
+     "weight_hist": {
+      "3": 15,
+      "4": 86,
+      "5": 353
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L6",
+     "n_requested": 1390,
+     "n_new": 225,
+     "mean_weight": 5.311111111111111,
+     "weight_hist": {
+      "3": 5,
+      "4": 28,
+      "5": 84,
+      "6": 108
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L7",
+     "n_requested": 739,
+     "n_new": 50,
+     "mean_weight": 5.74,
+     "weight_hist": {
+      "4": 8,
+      "5": 10,
+      "6": 19,
+      "7": 13
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "fit",
+     "n_requested": 456,
+     "n_new": 0,
+     "mean_weight": 0.0,
+     "weight_hist": {},
+     "n_moments": 0,
+     "n_rewritten": 0
+    }
+   ],
+   "alive": [
+    {
+     "level": 1,
+     "candidates": 16,
+     "alive": 16
+    },
+    {
+     "level": 2,
+     "candidates": 120,
+     "alive": 81
+    },
+    {
+     "level": 3,
+     "candidates": 393,
+     "alive": 150
+    },
+    {
+     "level": 4,
+     "candidates": 549,
+     "alive": 118
+    },
+    {
+     "level": 5,
+     "candidates": 353,
+     "alive": 45
+    },
+    {
+     "level": 6,
+     "candidates": 108,
+     "alive": 7
+    },
+    {
+     "level": 7,
+     "candidates": 13,
+     "alive": 0
+    }
+   ],
+   "t_w4p": 0.06617964399629273,
+   "t_pygsti_search": 0.1419009199962602
+  },
+  {
+   "patch": "d3_at_q8_9",
+   "n": 16,
+   "k": 50000,
+   "equal": true,
+   "only_ours": [],
+   "only_pygsti": [],
+   "events": {
+    "1": 16,
+    "2": 83,
+    "3": 127,
+    "4": 70,
+    "5": 15,
+    "6": 1
+   },
+   "levels": [
+    {
+     "level": "L1",
+     "n_requested": 16,
+     "n_new": 16,
+     "mean_weight": 1.0,
+     "weight_hist": {
+      "1": 16
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L2",
+     "n_requested": 136,
+     "n_new": 120,
+     "mean_weight": 2.0,
+     "weight_hist": {
+      "2": 120
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L3",
+     "n_requested": 539,
+     "n_new": 403,
+     "mean_weight": 3.0,
+     "weight_hist": {
+      "3": 403
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L4",
+     "n_requested": 1046,
+     "n_new": 517,
+     "mean_weight": 3.920696324951644,
+     "weight_hist": {
+      "3": 41,
+      "4": 476
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L5",
+     "n_requested": 1297,
+     "n_new": 352,
+     "mean_weight": 4.5539772727272725,
+     "weight_hist": {
+      "3": 11,
+      "4": 135,
+      "5": 206
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "L6",
+     "n_requested": 856,
+     "n_new": 136,
+     "mean_weight": 4.9338235294117645,
+     "weight_hist": {
+      "4": 37,
+      "5": 71,
+      "6": 28
+     },
+     "n_moments": 0,
+     "n_rewritten": 0
+    },
+    {
+     "level": "fit",
+     "n_requested": 349,
+     "n_new": 0,
+     "mean_weight": 0.0,
+     "weight_hist": {},
+     "n_moments": 0,
+     "n_rewritten": 0
+    }
+   ],
+   "alive": [
+    {
+     "level": 1,
+     "candidates": 16,
+     "alive": 16
+    },
+    {
+     "level": 2,
+     "candidates": 120,
+     "alive": 83
+    },
+    {
+     "level": 3,
+     "candidates": 403,
+     "alive": 127
+    },
+    {
+     "level": 4,
+     "candidates": 476,
+     "alive": 70
+    },
+    {
+     "level": 5,
+     "candidates": 206,
+     "alive": 15
+    },
+    {
+     "level": 6,
+     "candidates": 28,
+     "alive": 1
+    }
+   ],
+   "t_w4p": 0.04990538800484501,
+   "t_pygsti_search": 0.15916407300392166
+  }
+ ],
+ "all_equal": true,
+ "commit": "31aaf3c83ef9ee49fe8a3495ac955e6c31ce9078"
+}

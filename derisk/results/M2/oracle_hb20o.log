@@ -1,0 +1,5 @@
+R1-d7Z-r13:W1 {"calls": 1, "median_oracle_over_pql": 1.0246259603925008, "total_oracle_over_pql": 1.0246259603925008, "oracle_routes": ["direct"], "utc_end": "2026-11-30T21:03:03Z"}
+R1-d7Z-r13:W2 {"calls": 8, "median_oracle_over_pql": 1.2089775688160769, "total_oracle_over_pql": 1.077776851342384, "oracle_routes": ["direct", "and_keep", "direct", "and_nokeep", "direct", "and_nokeep", "direct", "and_keep"], "utc_end": "2026-11-30T21:03:04Z"}
+R1-d7Z-r13:W4 {"calls": 8, "median_oracle_over_pql": 0.9781254351228335, "total_oracle_over_pql": 0.9624687869109682, "oracle_routes": ["direct", "pairs", "direct", "and_nokeep", "direct", "and_nokeep", "direct", "and_keep"], "utc_end": "2026-11-30T21:03:09Z"}
+S4:W1 {"calls": 1, "median_oracle_over_pql": 1.0513687105981653, "total_oracle_over_pql": 1.0513687105981653, "oracle_routes": ["direct"], "utc_end": "2026-11-30T21:03:21Z"}
+S4:W2 {"calls": 5, "median_oracle_over_pql": 0.9607395795888306, "total_oracle_over_pql": 1.1094597344124497, "oracle_routes": ["trie", "and_keep", "trie", "proj", "and_keep"], "utc_end": "2026-11-30T21:03:47Z"}

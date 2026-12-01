@@ -1,0 +1,14 @@
+windows 8 valid 8 (VOID twice / excluded: [])
+l_bp1024        mean +0.0091 (ratio 1.0091)  SD 0.0145  one-sided 95 % upper 0.0261  windows +0.024 +0.006 +0.011 +0.004 +0.023 +0.022 +0.002 -0.019
+l_mp            mean +0.0090 (ratio 1.0091)  SD 0.0046  one-sided 95 % upper 0.0083  windows +0.010 +0.004 +0.018 +0.010 +0.005 +0.004 +0.011 +0.012
+ln A/A          mean +0.0011 (ratio 1.0011)  SD 0.0146  one-sided 95 % upper 0.0263  windows +0.008 -0.003 +0.026 -0.013 +0.011 +0.008 -0.017 -0.012
+g (restricted)  mean -0.0091 (ratio 0.9909)  SD 0.0145  one-sided 95 % upper 0.0261  windows -0.024 -0.006 -0.011 -0.004 -0.023 -0.022 -0.002 +0.019
+  seed 120001 R 623 host 35.0 %  late/early B2_bp1024 0.966 v20_bp1024 0.927 B2_mp 0.969 v20_mp256 0.963
+  seed 120002 R 750 host 34.0 %  late/early B2_bp1024 0.972 v20_bp1024 0.979 B2_mp 0.983 v20_mp256 0.991
+  seed 120003 R 774 host 34.0 %  late/early B2_bp1024 0.955 v20_bp1024 0.942 B2_mp 0.967 v20_mp256 0.969
+  seed 120004 R 745 host 33.5 %  late/early B2_bp1024 0.962 v20_bp1024 0.944 B2_mp 0.981 v20_mp256 0.962
+  seed 120005 R 756 host 34.0 %  late/early B2_bp1024 0.956 v20_bp1024 0.985 B2_mp 0.982 v20_mp256 0.984
+  seed 120006 R 677 host 35.0 %  late/early B2_bp1024 0.992 v20_bp1024 0.980 B2_mp 0.980 v20_mp256 0.989
+  seed 120007 R 773 host 32.0 %  late/early B2_bp1024 1.032 v20_bp1024 0.986 B2_mp 0.983 v20_mp256 0.987
+  seed 120008 R 604 host 35.0 %  late/early B2_bp1024 1.012 v20_bp1024 0.998 B2_mp 0.997 v20_mp256 0.998
+CRITERION SD <= 0.0127 on both layouts: NOT MET

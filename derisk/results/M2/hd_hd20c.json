@@ -1,0 +1,90 @@
+{
+ "threads": 8,
+ "reps": 5,
+ "rows": {
+  "bk25:d5pool5": {
+   "b2_config": [
+    "lex",
+    256
+   ],
+   "calls": 12,
+   "seq_pred_s": {
+    "B0": 54055.03056,
+    "B1": 275.41625625
+   },
+   "seq_sampled": {
+    "B0": true,
+    "B1": true
+   },
+   "digests": [
+    "0be332b49059523c2a6b57806480b69229cb0ab1464ec645e0fe4931c210eb97",
+    "792978f9b4193bb32234c2e6e154fc04fac1ed9d267834163c2c5462cd59e2d0"
+   ],
+   "B0": {
+    "count_s": 27835.59599866726,
+    "post_s": 13.69744169900514,
+    "total_s": 27849.182315886283,
+    "provenance": {
+     "timing": "extrapolated from a seeded 2 % mask sample",
+     "count_coverage": "sampled masks only, checked against the reference rows",
+     "estimator_inputs": "reference (PQL) counts for every mask",
+     "rule": "whole-sequence prediction 54055.0 s > 30 s, every call sampled"
+    }
+   },
+   "B1": {
+    "count_s": 105.08374863921328,
+    "post_s": 13.667469023013837,
+    "total_s": 118.67109564621335,
+    "provenance": {
+     "timing": "extrapolated from a seeded 2 % mask sample",
+     "count_coverage": "sampled masks only, checked against the reference rows",
+     "estimator_inputs": "reference (PQL) counts for every mask",
+     "rule": "whole-sequence prediction 275.4 s > 30 s, every call sampled"
+    }
+   },
+   "B2": {
+    "count_s": 1.0438903939939337,
+    "post_s": 14.061410608010192,
+    "total_s": 15.105301002004126,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "PQL": {
+    "count_s": 0.5465612879925175,
+    "post_s": 13.937764564994723,
+    "total_s": 14.500423284996941,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "total_B0_over_PQL": {
+    "ratio": 1920.577197542972,
+    "ci": [
+     1900.7923610076448,
+     1984.8213068948264
+    ]
+   },
+   "total_B1_over_PQL": {
+    "ratio": 8.183974585693509,
+    "ci": [
+     7.601102330202203,
+     8.323707554629994
+    ]
+   },
+   "total_B2_over_PQL": {
+    "ratio": 1.0417144868890158,
+    "ci": [
+     1.0305516332380191,
+     1.0556394518282866
+    ]
+   },
+   "utc_end": "2026-12-01T03:25:25Z"
+  }
+ },
+ "commit": "d9f0558330bd9b2ec384e1e01dfc449392b68722"
+}

@@ -1,0 +1,314 @@
+{
+ "R1-d3_at_q6_7-Z-r13|W2": {
+  "levels": [
+   {
+    "level": "W2_L2.txt",
+    "n": 620,
+    "work_b2": 2272,
+    "work_crosslevel": 2272
+   },
+   {
+    "level": "W2_L3.txt",
+    "n": 922,
+    "work_b2": 5532,
+    "work_crosslevel": 3688
+   },
+   {
+    "level": "W2_L4.txt",
+    "n": 701,
+    "work_b2": 5608,
+    "work_crosslevel": 2804
+   }
+  ],
+  "crosslevel_modeled_saving": 1.5303514376996805,
+  "share_parity_derivable_from_requested_subsets": 1.0
+ },
+ "R1-d3_at_q6_7-Z-r13|W4": {
+  "levels": [
+   {
+    "level": "W4_L1.txt",
+    "n": 104,
+    "work_b2": 208,
+    "work_crosslevel": 208
+   },
+   {
+    "level": "W4_L2.txt",
+    "n": 5356,
+    "work_b2": 21424,
+    "work_crosslevel": 21424
+   },
+   {
+    "level": "W4_L3.txt",
+    "n": 1126,
+    "work_b2": 6756,
+    "work_crosslevel": 4504
+   },
+   {
+    "level": "W4_L4.txt",
+    "n": 252,
+    "work_b2": 2016,
+    "work_crosslevel": 1008
+   }
+  ],
+  "crosslevel_modeled_saving": 1.1201002063071028,
+  "share_parity_derivable_from_requested_subsets": 1.0
+ },
+ "R1-d5_at_q6_5-Z-r13|W2": {
+  "levels": [
+   {
+    "level": "W2_L2.txt",
+    "n": 2345,
+    "work_b2": 8756,
+    "work_crosslevel": 8756
+   },
+   {
+    "level": "W2_L3.txt",
+    "n": 4169,
+    "work_b2": 25014,
+    "work_crosslevel": 16676
+   },
+   {
+    "level": "W2_L4.txt",
+    "n": 3258,
+    "work_b2": 26064,
+    "work_crosslevel": 13032
+   }
+  ],
+  "crosslevel_modeled_saving": 1.555584442595674,
+  "share_parity_derivable_from_requested_subsets": 1.0
+ },
+ "R1-d5_at_q6_5-Z-r13|W4": {
+  "levels": [
+   {
+    "level": "W4_L1.txt",
+    "n": 312,
+    "work_b2": 624,
+    "work_crosslevel": 624
+   },
+   {
+    "level": "W4_L2.txt",
+    "n": 48516,
+    "work_b2": 194064,
+    "work_crosslevel": 194064
+   },
+   {
+    "level": "W4_L3.txt",
+    "n": 5175,
+    "work_b2": 31050,
+    "work_crosslevel": 20700
+   },
+   {
+    "level": "W4_L4.txt",
+    "n": 802,
+    "work_b2": 6416,
+    "work_crosslevel": 3208
+   }
+  ],
+  "crosslevel_modeled_saving": 1.06202309282878,
+  "share_parity_derivable_from_requested_subsets": 1.0
+ },
+ "R1-d7Z-pool7|W2": {
+  "levels": [
+   {
+    "level": "W2_L2.txt",
+    "n": 8531,
+    "work_b2": 33452,
+    "work_crosslevel": 33452
+   },
+   {
+    "level": "W2_L3.txt",
+    "n": 67477,
+    "work_b2": 404862,
+    "work_crosslevel": 269908
+   },
+   {
+    "level": "W2_L4.txt",
+    "n": 277676,
+    "work_b2": 2221408,
+    "work_crosslevel": 1110704
+   }
+  ],
+  "crosslevel_modeled_saving": 1.8809063804749997,
+  "share_parity_derivable_from_requested_subsets": 1.0
+ },
+ "R1-d7Z-pool7|W4": {
+  "levels": [
+   {
+    "level": "W4_L1.txt",
+    "n": 336,
+    "work_b2": 672,
+    "work_crosslevel": 672
+   },
+   {
+    "level": "W4_L2.txt",
+    "n": 56280,
+    "work_b2": 225120,
+    "work_crosslevel": 225120
+   },
+   {
+    "level": "W4_L3.txt",
+    "n": 96484,
+    "work_b2": 578904,
+    "work_crosslevel": 385936
+   },
+   {
+    "level": "W4_L4.txt",
+    "n": 85832,
+    "work_b2": 686656,
+    "work_crosslevel": 343328
+   }
+  ],
+  "crosslevel_modeled_saving": 1.5615335645239652,
+  "share_parity_derivable_from_requested_subsets": 1.0
+ },
+ "R1-d7_at_q6_7-Z-r13|W2": {
+  "levels": [
+   {
+    "level": "W2_L2.txt",
+    "n": 5138,
+    "work_b2": 19306,
+    "work_crosslevel": 19306
+   },
+   {
+    "level": "W2_L3.txt",
+    "n": 9701,
+    "work_b2": 58206,
+    "work_crosslevel": 38804
+   },
+   {
+    "level": "W2_L4.txt",
+    "n": 7840,
+    "work_b2": 62720,
+    "work_crosslevel": 31360
+   }
+  ],
+  "crosslevel_modeled_saving": 1.5673633620207892,
+  "share_parity_derivable_from_requested_subsets": 1.0
+ },
+ "R1-d7_at_q6_7-Z-r13|W4": {
+  "levels": [
+   {
+    "level": "W4_L1.txt",
+    "n": 624,
+    "work_b2": 1248,
+    "work_crosslevel": 1248
+   },
+   {
+    "level": "W4_L2.txt",
+    "n": 194376,
+    "work_b2": 777504,
+    "work_crosslevel": 777504
+   },
+   {
+    "level": "W4_L3.txt",
+    "n": 13031,
+    "work_b2": 78186,
+    "work_crosslevel": 52124
+   },
+   {
+    "level": "W4_L4.txt",
+    "n": 1869,
+    "work_b2": 14952,
+    "work_crosslevel": 7476
+   }
+  ],
+  "crosslevel_modeled_saving": 1.04000467584022,
+  "share_parity_derivable_from_requested_subsets": 1.0
+ },
+ "S1_p0.001|W2": {
+  "levels": [
+   {
+    "level": "W2_L2.txt",
+    "n": 13471,
+    "work_b2": 51244,
+    "work_crosslevel": 51244
+   },
+   {
+    "level": "W2_L3.txt",
+    "n": 32210,
+    "work_b2": 193260,
+    "work_crosslevel": 128840
+   },
+   {
+    "level": "W2_L4.txt",
+    "n": 32113,
+    "work_b2": 256904,
+    "work_crosslevel": 128452
+   }
+  ],
+  "crosslevel_modeled_saving": 1.6251199211761351,
+  "share_parity_derivable_from_requested_subsets": 1.0
+ },
+ "S1_p0.001|W4": {
+  "levels": [
+   {
+    "level": "W4_L1.txt",
+    "n": 1320,
+    "work_b2": 2640,
+    "work_crosslevel": 2640
+   },
+   {
+    "level": "W4_L2.txt",
+    "n": 870540,
+    "work_b2": 3482160,
+    "work_crosslevel": 3482160
+   },
+   {
+    "level": "W4_L3.txt",
+    "n": 32239,
+    "work_b2": 193434,
+    "work_crosslevel": 128956
+   },
+   {
+    "level": "W4_L4.txt",
+    "n": 13532,
+    "work_b2": 108256,
+    "work_crosslevel": 54128
+   }
+  ],
+  "crosslevel_modeled_saving": 1.0323363552391516,
+  "share_parity_derivable_from_requested_subsets": 1.0
+ },
+ "S4_p0.001|W2": {
+  "levels": [
+   {
+    "level": "W2_L2.txt",
+    "n": 7221,
+    "work_b2": 25188,
+    "work_crosslevel": 25188
+   },
+   {
+    "level": "W2_L3.txt",
+    "n": 3526,
+    "work_b2": 21156,
+    "work_crosslevel": 14104
+   }
+  ],
+  "crosslevel_modeled_saving": 1.1794767382673317,
+  "share_parity_derivable_from_requested_subsets": 1.0
+ },
+ "S4_p0.001|W4": {
+  "levels": [
+   {
+    "level": "W4_L1.txt",
+    "n": 1848,
+    "work_b2": 3696,
+    "work_crosslevel": 3696
+   },
+   {
+    "level": "W4_L2.txt",
+    "n": 1706628,
+    "work_b2": 6826512,
+    "work_crosslevel": 6826512
+   },
+   {
+    "level": "W4_L3.txt",
+    "n": 3526,
+    "work_b2": 21156,
+    "work_crosslevel": 14104
+   }
+  ],
+  "crosslevel_modeled_saving": 1.001030344613162,
+  "share_parity_derivable_from_requested_subsets": 1.0
+ }
+}

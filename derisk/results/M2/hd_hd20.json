@@ -1,0 +1,295 @@
+{
+ "threads": 8,
+ "reps": 5,
+ "rows": {
+  "arms:R1-d7Z-r13": {
+   "b2_config": [
+    "nlex",
+    0
+   ],
+   "digests": [
+    "87b26927b25ebf18b7962212890e67785eeb2fb54b03f998cacb375c65a80a47",
+    "06a53cf30f63a6b0528dcef338bc8389cb6ae34cba591d7a41100b7fac353247"
+   ],
+   "B0": {
+    "count_s": 14.452553264003654,
+    "post_s": 0.20952982400194742,
+    "total_s": 14.655926744999306,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "B1": {
+    "count_s": 0.0763177379994886,
+    "post_s": 0.21568921499419957,
+    "total_s": 0.30006316299841274,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "B2": {
+    "count_s": 0.0006549819954670966,
+    "post_s": 0.1987935790020856,
+    "total_s": 0.1994654830050422,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "PQL": {
+    "count_s": 0.0007000250043347478,
+    "post_s": 0.20570377499825554,
+    "total_s": 0.20632296699477592,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "total_B0_over_PQL": {
+    "ratio": 71.03390843235786,
+    "ci": [
+     51.23963635949044,
+     73.26648605258205
+    ]
+   },
+   "total_B1_over_PQL": {
+    "ratio": 1.4543371848952245,
+    "ci": [
+     1.0490723394317774,
+     1.5016562531475528
+    ]
+   },
+   "total_B2_over_PQL": {
+    "ratio": 0.9667633512176695,
+    "ci": [
+     0.697365577303789,
+     1.1862858759533441
+    ]
+   },
+   "utc_end": "2026-11-30T22:01:48Z"
+  },
+  "arms:S1": {
+   "b2_config": [
+    "nloc",
+    1024
+   ],
+   "digests": [
+    "1d2841ef31a8f13b4cc0cd9c7e82b3f4ba3ec9d6c733c4b3afa895c03e6bbe89",
+    "671d8bf4799461e1b4309f9b287549ede10f451e420745334c3b9eb8a0ca4852"
+   ],
+   "B0": {
+    "count_s": 1097.5786069741027,
+    "post_s": 0.7617862040060572,
+    "total_s": 1098.3403931781088,
+    "provenance": {
+     "timing": "extrapolated from a seeded 2 % mask sample",
+     "count_coverage": "sampled masks only, checked against the reference rows",
+     "estimator_inputs": "reference (PQL) counts for every mask"
+    }
+   },
+   "B1": {
+    "count_s": 1.2925372699974105,
+    "post_s": 0.7988677910034312,
+    "total_s": 2.096315553993918,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "B2": {
+    "count_s": 0.025759185002243612,
+    "post_s": 0.7550247510007466,
+    "total_s": 0.7765797989995917,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "PQL": {
+    "count_s": 0.025162951998936478,
+    "post_s": 0.7510377169965068,
+    "total_s": 0.7757267899942235,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "total_B0_over_PQL": {
+    "ratio": 1415.8856021799731,
+    "ci": [
+     908.0907250478099,
+     1519.7243557877325
+    ]
+   },
+   "total_B1_over_PQL": {
+    "ratio": 2.7023890125149967,
+    "ci": [
+     1.7332010396586042,
+     2.8735257818550917
+    ]
+   },
+   "total_B2_over_PQL": {
+    "ratio": 1.0010996255593732,
+    "ci": [
+     0.6420640787784124,
+     1.1144497807097546
+    ]
+   },
+   "utc_end": "2026-11-30T22:04:59Z"
+  },
+  "takou:R1-d7Z-r13": {
+   "b2_config": [
+    "nlex",
+    64
+   ],
+   "digests": [
+    "718edba1693727fa3d431476251b6adf6dd5ab025828b34e9e5b5a31e017fe3c",
+    "a7eebf622ea13c6da9ba6d601b44eebeea1767a089431df17094d02aa13b7a72"
+   ],
+   "B0": {
+    "count_s": 295.5600075007893,
+    "post_s": 0.03279274300439283,
+    "total_s": 295.5899897367923,
+    "provenance": {
+     "timing": "extrapolated from a seeded 2 % mask sample",
+     "count_coverage": "sampled masks only, checked against the reference rows",
+     "estimator_inputs": "reference (PQL) counts for every mask"
+    }
+   },
+   "B1": {
+    "count_s": 266.187283679578,
+    "post_s": 0.038929980000830255,
+    "total_s": 266.22197631057924,
+    "provenance": {
+     "timing": "extrapolated from a seeded 2 % mask sample",
+     "count_coverage": "sampled masks only, checked against the reference rows",
+     "estimator_inputs": "reference (PQL) counts for every mask"
+    }
+   },
+   "B2": {
+    "count_s": 0.12819793700327864,
+    "post_s": 0.03307309900264954,
+    "total_s": 0.164114081999287,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "PQL": {
+    "count_s": 0.04594210499635665,
+    "post_s": 0.034810079996532295,
+    "total_s": 0.08128904599288944,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "total_B0_over_PQL": {
+    "ratio": 3636.283168615957,
+    "ci": [
+     2614.85051454667,
+     3845.514929256457
+    ]
+   },
+   "total_B1_over_PQL": {
+    "ratio": 3275.0043140359444,
+    "ci": [
+     2355.0549609586515,
+     3463.33381283574
+    ]
+   },
+   "total_B2_over_PQL": {
+    "ratio": 2.018895411980139,
+    "ci": [
+     1.4517872954436368,
+     2.177809480405669
+    ]
+   },
+   "utc_end": "2026-11-30T22:06:15Z"
+  },
+  "takou:S1": {
+   "b2_config": [
+    "lex",
+    0
+   ],
+   "digests": [
+    "6be58e41735509b4b30c65fa153314ba1aad8e6f7c28292232c04396036502c7",
+    "447e922cd2d13a9fe4abfc9d4432f332e8dc17fd13d8083076ab46af12e7c054"
+   ],
+   "B0": {
+    "count_s": 16017.248672769905,
+    "post_s": 0.10129646200221032,
+    "total_s": 16017.351066525907,
+    "provenance": {
+     "timing": "extrapolated from a seeded 2 % mask sample",
+     "count_coverage": "sampled masks only, checked against the reference rows",
+     "estimator_inputs": "reference (PQL) counts for every mask"
+    }
+   },
+   "B1": {
+    "count_s": 27401.936375112327,
+    "post_s": 0.11397651799779851,
+    "total_s": 27402.061263900327,
+    "provenance": {
+     "timing": "extrapolated from a seeded 2 % mask sample",
+     "count_coverage": "sampled masks only, checked against the reference rows",
+     "estimator_inputs": "reference (PQL) counts for every mask"
+    }
+   },
+   "B2": {
+    "count_s": 2.1954335940026795,
+    "post_s": 0.10680714800400892,
+    "total_s": 2.3022407420066884,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "PQL": {
+    "count_s": 0.6070496850006748,
+    "post_s": 0.09829666500445455,
+    "total_s": 0.7100901670055464,
+    "provenance": {
+     "timing": "full",
+     "count_coverage": "all masks computed by the arm and checked",
+     "estimator_inputs": "the arm's own counts"
+    }
+   },
+   "total_B0_over_PQL": {
+    "ratio": 22556.784772941093,
+    "ci": [
+     21224.658206818716,
+     23881.480844367175
+    ]
+   },
+   "total_B1_over_PQL": {
+    "ratio": 38589.55177404435,
+    "ci": [
+     36310.58481973684,
+     40855.806834228824
+    ]
+   },
+   "total_B2_over_PQL": {
+    "ratio": 3.2421808510815584,
+    "ci": [
+     3.0507087380399853,
+     3.9665975855983047
+    ]
+   },
+   "utc_end": "2026-11-30T23:34:44Z"
+  }
+ },
+ "commit": "a221705798d42a93988dfcfcbfe240c1155663cd"
+}

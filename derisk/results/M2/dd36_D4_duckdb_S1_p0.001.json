@@ -1,0 +1,10 @@
+{
+ "cell": "S1_p0.001",
+ "masks": 50345,
+ "exact": true,
+ "load_secs": 0.3753767790040001,
+ "query_secs": 7.227889859001152,
+ "threads": 8,
+ "duckdb": "2.0.1",
+ "note": "padding shots are zero in the column layout, so no tail mask is needed in SQL"
+}

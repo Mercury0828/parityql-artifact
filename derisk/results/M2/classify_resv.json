@@ -1,0 +1,337 @@
+{
+ "note": "M2 cell classification (prereg/M2.md \u00a71): inclusion rule + high-order rule from request streams only",
+ "limit_s": 60.0,
+ "cr_ns": 0.1,
+ "threads_pred": 8,
+ "rows": [
+  {
+   "cell": "R2-Z25",
+   "workload": "W1",
+   "k": 100000,
+   "n": 28056,
+   "W": 1563,
+   "status": "in_scope",
+   "b2_pred_s": 0.003756553275000001,
+   "column_reads": 192274,
+   "n_native_requests": 110165,
+   "n_calls": 1,
+   "calls": [
+    [
+     "c",
+     110165,
+     192274
+    ]
+   ],
+   "wall_s": 0.397614502995566,
+   "stream_digest": "905dbf6bd9d94244",
+   "mean_weight_all": 1.745327463350429,
+   "n_new": 110165,
+   "high_order": false,
+   "mean_weight_incl_moments_info": 1.745327463350429,
+   "name": "R2-Z25",
+   "spec": "r2:Z/sample_25",
+   "commit": "2b875dc3523f6c4fd661f1d2d4e13f49e5d3d5cd",
+   "utc": "2026-11-30T23:43:11Z"
+  },
+  {
+   "cell": "R2-Z25",
+   "workload": "W3",
+   "k": 100000,
+   "n": 28056,
+   "W": 1563,
+   "status": "in_scope",
+   "b2_pred_s": 0.003756553275000001,
+   "column_reads": 192274,
+   "n_native_requests": 110165,
+   "n_calls": 1,
+   "calls": [
+    [
+     "c",
+     110165,
+     192274
+    ]
+   ],
+   "wall_s": 0.17802723100612639,
+   "stream_digest": "905dbf6bd9d94244",
+   "b2_pred_s_x100_info": 0.3756553275000001,
+   "mean_weight_all": 1.745327463350429,
+   "n_new": 110165,
+   "high_order": false,
+   "mean_weight_incl_moments_info": 1.745327463350429,
+   "name": "R2-Z25",
+   "spec": "r2:Z/sample_25",
+   "commit": "2b875dc3523f6c4fd661f1d2d4e13f49e5d3d5cd",
+   "utc": "2026-11-30T23:43:11Z"
+  },
+  {
+   "cell": "R2-X95",
+   "workload": "W1",
+   "k": 100000,
+   "n": 28056,
+   "W": 1563,
+   "status": "in_scope",
+   "b2_pred_s": 0.003756553275000001,
+   "column_reads": 192274,
+   "n_native_requests": 110165,
+   "n_calls": 1,
+   "calls": [
+    [
+     "c",
+     110165,
+     192274
+    ]
+   ],
+   "wall_s": 0.4168539169986616,
+   "stream_digest": "4949041a3a40b59e",
+   "mean_weight_all": 1.745327463350429,
+   "n_new": 110165,
+   "high_order": false,
+   "mean_weight_incl_moments_info": 1.745327463350429,
+   "name": "R2-X95",
+   "spec": "r2:X/sample_95",
+   "commit": "2b875dc3523f6c4fd661f1d2d4e13f49e5d3d5cd",
+   "utc": "2026-11-30T23:43:33Z"
+  },
+  {
+   "cell": "R2-X95",
+   "workload": "W3",
+   "k": 100000,
+   "n": 28056,
+   "W": 1563,
+   "status": "in_scope",
+   "b2_pred_s": 0.003756553275000001,
+   "column_reads": 192274,
+   "n_native_requests": 110165,
+   "n_calls": 1,
+   "calls": [
+    [
+     "c",
+     110165,
+     192274
+    ]
+   ],
+   "wall_s": 0.2002204119999078,
+   "stream_digest": "4949041a3a40b59e",
+   "b2_pred_s_x100_info": 0.3756553275000001,
+   "mean_weight_all": 1.745327463350429,
+   "n_new": 110165,
+   "high_order": false,
+   "mean_weight_incl_moments_info": 1.745327463350429,
+   "name": "R2-X95",
+   "spec": "r2:X/sample_95",
+   "commit": "2b875dc3523f6c4fd661f1d2d4e13f49e5d3d5cd",
+   "utc": "2026-11-30T23:43:33Z"
+  },
+  {
+   "cell": "reserve_d17",
+   "workload": "W1",
+   "k": 1000000,
+   "n": 4896,
+   "W": 15625,
+   "status": "in_scope",
+   "b2_pred_s": 0.12614375000000003,
+   "column_reads": 645856,
+   "n_native_requests": 214667,
+   "n_calls": 1,
+   "calls": [
+    [
+     "c",
+     214667,
+     645856
+    ]
+   ],
+   "wall_s": 1.2741282190036145,
+   "stream_digest": "a847c0631c4e8bda",
+   "mean_weight_all": 3.0086412909296723,
+   "n_new": 214667,
+   "high_order": true,
+   "mean_weight_incl_moments_info": 3.0086412909296723,
+   "name": "S5",
+   "spec": "stim:reserve_d17",
+   "commit": "2b875dc3523f6c4fd661f1d2d4e13f49e5d3d5cd",
+   "utc": "2026-11-30T23:44:06Z"
+  },
+  {
+   "cell": "reserve_d17",
+   "workload": "W2",
+   "k": 1000000,
+   "n": 4896,
+   "W": 15625,
+   "status": "in_scope",
+   "b2_pred_s": 0.5232224609375,
+   "column_reads": 2678899,
+   "n_native_requests": 843929,
+   "n_calls": 7,
+   "calls": [
+    [
+     "c",
+     54365,
+     103834
+    ],
+    [
+     "m",
+     49469,
+     98938
+    ],
+    [
+     "c",
+     137053,
+     411159
+    ],
+    [
+     "m",
+     137053,
+     411159
+    ],
+    [
+     "c",
+     140685,
+     562740
+    ],
+    [
+     "m",
+     140685,
+     562740
+    ],
+    [
+     "m",
+     184619,
+     528329
+    ]
+   ],
+   "wall_s": 41.59854772499966,
+   "stream_digest": "a646a885f1953d1d",
+   "mean_weight_all": 3.2451769481154944,
+   "n_new": 332103,
+   "high_order": true,
+   "mean_weight_incl_moments_info": 3.174317981725951,
+   "name": "S5",
+   "spec": "stim:reserve_d17",
+   "commit": "2b875dc3523f6c4fd661f1d2d4e13f49e5d3d5cd",
+   "utc": "2026-11-30T23:44:48Z"
+  },
+  {
+   "cell": "reserve_d17",
+   "workload": "W3",
+   "k": 1000000,
+   "n": 4896,
+   "W": 15625,
+   "status": "in_scope",
+   "b2_pred_s": 0.12614375000000003,
+   "column_reads": 645856,
+   "n_native_requests": 214667,
+   "n_calls": 1,
+   "calls": [
+    [
+     "c",
+     214667,
+     645856
+    ]
+   ],
+   "wall_s": 0.6251777770012268,
+   "stream_digest": "a847c0631c4e8bda",
+   "b2_pred_s_x100_info": 12.614375000000003,
+   "mean_weight_all": 3.0086412909296723,
+   "n_new": 214667,
+   "high_order": true,
+   "mean_weight_incl_moments_info": 3.0086412909296723,
+   "name": "S5",
+   "spec": "stim:reserve_d17",
+   "commit": "2b875dc3523f6c4fd661f1d2d4e13f49e5d3d5cd",
+   "utc": "2026-11-30T23:44:49Z"
+  },
+  {
+   "cell": "reserve_d17",
+   "workload": "W4",
+   "k": 1000000,
+   "n": 4896,
+   "W": 15625,
+   "status": "in_scope",
+   "b2_pred_s": 9.614667578125001,
+   "column_reads": 49227098,
+   "n_native_requests": 24365862,
+   "n_calls": 8,
+   "calls": [
+    [
+     "c",
+     4896,
+     4896
+    ],
+    [
+     "m",
+     4896,
+     4896
+    ],
+    [
+     "c",
+     11982960,
+     23965920
+    ],
+    [
+     "m",
+     11982960,
+     23965920
+    ],
+    [
+     "c",
+     137567,
+     412701
+    ],
+    [
+     "m",
+     137567,
+     412701
+    ],
+    [
+     "c",
+     57508,
+     230032
+    ],
+    [
+     "m",
+     57508,
+     230032
+    ]
+   ],
+   "wall_s": 138.79557020100037,
+   "stream_digest": "9521b0a514c96ba0",
+   "mean_weight_all": 2.0203306577046196,
+   "n_new": 12182931,
+   "high_order": false,
+   "mean_weight_incl_moments_info": 2.0203306577046196,
+   "name": "S5",
+   "spec": "stim:reserve_d17",
+   "commit": "2b875dc3523f6c4fd661f1d2d4e13f49e5d3d5cd",
+   "utc": "2026-11-30T23:47:10Z"
+  },
+  {
+   "cell": "S3_d21_s2102",
+   "workload": "W1",
+   "k": 1000000,
+   "n": 9240,
+   "W": 15625,
+   "status": "in_scope",
+   "b2_pred_s": 0.25044609375000004,
+   "column_reads": 1282284,
+   "n_native_requests": 424895,
+   "n_calls": 1,
+   "calls": [
+    [
+     "c",
+     424895,
+     1282284
+    ]
+   ],
+   "wall_s": 3.153991480001423,
+   "stream_digest": "e6d4d8f2009936a3",
+   "mean_weight_all": 3.017884418503395,
+   "n_new": 424895,
+   "high_order": true,
+   "mean_weight_incl_moments_info": 3.017884418503395,
+   "name": "S3s",
+   "spec": "stim:S3_d21_s2102",
+   "commit": "2b875dc3523f6c4fd661f1d2d4e13f49e5d3d5cd",
+   "utc": "2026-11-30T23:48:22Z"
+  }
+ ]
+}

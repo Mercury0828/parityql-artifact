@@ -1,0 +1,11 @@
+in scope 9, high-order 4, timed 9, not run []
+  R2-X95  W1 v20 1.119 [1.101, 1.134]  v20|b256 vs B2|b64
+  R2-X95  W3 v20 1.550 [1.470, 1.635]  v20|b64 vs B2|b64
+  R2-Z25  W1 v20 1.114 [1.096, 1.131]  v20|b256 vs B2|b64
+  R2-Z25  W3 v20 1.644 [1.517, 1.738]  v20|b64 vs B2|b64
+  S3s     W1 v20 1.010 [0.969, 1.065]  high-order  v20|b1024 vs B2|b0
+  S5      W1 v20 1.058 [1.030, 1.086]  high-order  v20|b1024 vs B2|b64
+  S5      W2 v20 2.025 [1.943, 2.138]  high-order  v20|b256 vs B2|b256
+  S5      W3 v20 8.473 [7.088, 9.454]  high-order  v20|b256 vs B2|b64
+  S5      W4 v20 2.218 [2.019, 2.323]  v20|b64 vs B2|b64
+reserve view: H-a1 1.716 (met)  H-a2 n=4 2.069 (met)  H-a3 min S3s W1 1.010 (met)

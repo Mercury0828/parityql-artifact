@@ -1,0 +1,10 @@
+rows 76 classified 76 high-order 17 missing []
+all    n=76 H-a1 1.955  H-a2 n=17 2.736  H-a3 min ('S4', 'W1') 0.904 NOT met
+        v16 (ha1) same cells: H-a1 1.821 H-a2 2.532
+sealed n=50 H-a1 1.767  H-a2 n=11 2.876  H-a3 min ('S3', 'W1') 1.025 met
+        v16 (ha1) same cells: H-a1 1.642 H-a2 2.761
+below 1.0 / vs v16 ratio < 0.85:
+  S4            W1 v19 0.904 [0.85, 0.99] v16 1.141 tuning
+  S1-p002       W4 v19 0.980 [0.95, 1.0] v16 1.664 tuning
+  S1-p002       W1 v19 0.986 [0.97, 1.01] v16 0.993 tuning
+  R1-d7X-pool7  W1 v19 1.087 [1.04, 1.15] v16 1.292 sealed

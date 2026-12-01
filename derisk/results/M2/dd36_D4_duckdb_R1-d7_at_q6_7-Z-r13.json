@@ -1,0 +1,10 @@
+{
+ "cell": "R1-d7_at_q6_7-Z-r13",
+ "masks": 20665,
+ "exact": true,
+ "load_secs": 0.5214236850006273,
+ "query_secs": 1.85968342700653,
+ "threads": 8,
+ "duckdb": "2.0.1",
+ "note": "padding shots are zero in the column layout, so no tail mask is needed in SQL"
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+engine/build/
+paper/numbers.tex
+paper/hdnumbers.tex
+paper/resvnumbers.tex
+paper/reviewnumbers.tex
+paper/tables/*.tex
+paper/figs/*.pdf
+paper/figs/*.png
