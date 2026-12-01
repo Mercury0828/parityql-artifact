@@ -59,11 +59,11 @@ mn = min(w2, key=lambda x: x["full"])
 M["WtwoN"] = str(len(w2))
 M["WtwoCountGeo"] = f"{g([x['count'] for x in w2]):.2f}"
 M["WtwoFullGeo"] = f"{g([x['full'] for x in w2]):.2f}"
-M["WtwoFullMin"] = fdn(mn["full"])
-M["WtwoFullMax"] = fup(max(x["full"] for x in w2))
+M["WtwoFullMin"] = f'{mn["full"]:.2f}'  # ranges of measured values: nearest rounding
+M["WtwoFullMax"] = f'{max(x["full"] for x in w2):.2f}'
 M["WtwoFullMinCell"] = mn["cell"]
-M["WtwoGramShareMin"] = fdn(100 * min(x['share'] for x in w2), 1)
-M["WtwoGramShareMax"] = fdn(100 * max(x['share'] for x in w2), 1)
+M["WtwoGramShareMin"] = f"{100 * min(x['share'] for x in w2):.1f}"
+M["WtwoGramShareMax"] = f"{100 * max(x['share'] for x in w2):.1f}"
 M["WtwoGramMaxCell"] = max(w2, key=lambda x: x["gram"])["cell"]
 
 # 1a. W3: the weighted route with kept parent slices (PQL|b*) vs without (conv|b*, conversion only), the arms timed in
@@ -74,8 +74,8 @@ M["WthreeN"] = str(len(w3))
 M["WthreeKeepGeo"] = f"{g([r['gain'] for r in w3]):.2f}"
 M["WthreeNoKeepGeo"] = f"{g([r['gain_conv'] for r in w3]):.2f}"
 M["WthreeKeepRatio"] = f"{g(kr):.2f}"
-M["WthreeKeepMin"] = fdn(min(kr))
-M["WthreeKeepMax"] = fup(max(kr))
+M["WthreeKeepMin"] = f"{min(kr):.2f}"
+M["WthreeKeepMax"] = f"{max(kr):.2f}"
 
 # 1b. W2's first step as ONE AND batch in each counting layer (pql/m2_w2first.py; prereg/M2.md "W2 first-step note"
 #     and amendment): first_B2 / first_v20 = best medians; full-flow gain = (first_B2 + replay_B2) /
@@ -100,10 +100,10 @@ for y in lay:
 M["WtwoLayerN"] = str(len(lay))
 if lay:
     M["WtwoLayerGeo"] = f"{g([y['full'] for y in lay]):.2f}"
-    M["WtwoLayerMin"] = fdn(min(y["full"] for y in lay))
-    M["WtwoLayerMax"] = fup(max(y["full"] for y in lay))
-    M["WtwoFirstMin"] = fdn(min(y["first"] for y in lay))
-    M["WtwoFirstMax"] = fup(max(y["first"] for y in lay))
+    M["WtwoLayerMin"] = f'{min(y["full"] for y in lay):.2f}'
+    M["WtwoLayerMax"] = f'{max(y["full"] for y in lay):.2f}'
+    M["WtwoFirstMin"] = f'{min(y["first"] for y in lay):.2f}'
+    M["WtwoFirstMax"] = f'{max(y["first"] for y in lay):.2f}'
     M["WtwoGramOverBtwoMin"] = fx(min(y["cut"] for y in lay))
     M["WtwoGramOverBtwoMax"] = fx(max(y["cut"] for y in lay))
     if len(lay) < len(w2):
@@ -162,7 +162,7 @@ M["HdTakouMin"], M["HdTakouMax"] = fx(min(tk)), fx(max(tk))
 # 4. Paar comparison (B5): planning + execution of Paar's greedy vs ParityQL's fixed-76 time on the same W1 batch
 L = ["\\begin{table}[t]", "\\centering",
      "\\caption{Paar's greedy factorisation on single W1 batches (8 threads; ms unless marked s). Plain: the no-sharing "
-     "plan in the same executor. \\sys{}: fully charged time of \\Cref{sec:main}. $\\beta$: kept intermediates.}",
+     "plan in the same executor. \\sys{}: fully charged time of \\Cref{sec:main}. $\\beta$: maximum number of intermediates.}",
      "\\label{tab:paar}", "\\footnotesize", "\\setlength{\\tabcolsep}{2.5pt}",
      "\\begin{tabular}{@{}lrrrrrrr@{}}", "\\toprule",
      "Batch & requests & $\\beta$ & Paar plan & Paar exec. & kept MiB & plain & \\sys{}\\\\", "\\midrule"]

@@ -117,6 +117,8 @@ Comments in the scripts refer to sections of the project's internal registration
 not part of this artifact; the rules that the paper relies on (cohorts, repetition rule, host-load rule, adoption rule)
 are stated in the paper itself.
 
+See `docs/PROTOCOL_HISTORY.md` for the method versions, pilots and calibration behind §5.7.
+
 ## License
 
 MIT (see `LICENSE`). The Google Quantum AI data are CC-BY-4.0 and are not included.

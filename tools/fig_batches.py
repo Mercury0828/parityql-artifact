@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 
 rows = json.load(open("derisk/results/M2/classify_m2.json"))["rows"]
 plt.rcParams.update({"font.size": 7, "font.family": "serif", "axes.linewidth": 0.6})
-fig, axs = plt.subplots(2, 2, figsize=(3.33, 2.1), sharex=True, sharey=True)
+fig, axs = plt.subplots(2, 2, figsize=(3.33, 2.3), sharex=True, sharey=True)
 WL = ["W1", "W2", "W3", "W4"]
 for ax, wl in zip(axs.flat, WL):
     for op, face, lab, mk, ms in (("m", "white", "AND", "s", 3.6), ("c", "black", "parity", "o", 2.0)):
