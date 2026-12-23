@@ -33,8 +33,9 @@ and `derisk/results/M2/classify_m2.json`.
   pandas 3.1.1, pyarrow 26.0.1, matplotlib 3.11.2, duckdb 2.0.1, pytest 9.2.0.
 - The executor needs AVX2, BMI2 and POPCNT (`-march=native`).
 - A few later runs (marked in the paper and listed under "Supplementary runs on the server" below) use a server with
-  two AMD EPYC 7763 processors (64 cores each), on 8 dedicated CPUs with 8 OpenMP threads, with the same code, flags
-  and Python packages, built there with g++ 15.2. They are never pooled with the runs on the i9.
+  two AMD EPYC 7763 processors (64 cores each), on 8 dedicated CPUs, with the same code, flags and Python packages,
+  built there with g++ 15.2. The timed runs use 8 OpenMP threads; the two untimed analyses (work counts, pair overlap)
+  use 3. They are never pooled with the runs on the i9.
 - The W4p validation against pyGSTi (`pql/m1_w4p.py`) additionally needs pyGSTi at commit `fb136d6`
   (`pip install git+https://github.com/sandialabs/pyGSTi@fb136d6`).
 
@@ -93,33 +94,37 @@ python tools/m2_eval_hav20.py; python tools/m2_eval_resv20.py; python tools/m2_e
 | `dd36_D4_duckdb_*.json` | DuckDB reference |
 | `paar_paar1.json`, `paar_paar1b.json` | Paar's greedy XOR factorisation vs. plain execution on three W1 batches (Table paar; `pql/m2_paar.py`) |
 | `w2first_w2f1.json`, `w2first_w2f1b.json` | W2's first step (all single and pair AND counts) as one AND batch in each counting layer (§5.1; `pql/m2_w2first.py`) |
-| `timed_scal_t{1,2,4}.json`, `timed_diag_t4seg.json` | Thread scaling on six cells at 1, 2 and 4 threads (§5.4; the 8-thread rows are those of `timed_hav20a/b.json`; every cell and thread count in `eval_scal.txt`) |
+| `timed_scal_t{1,2,4}.json` | Thread scaling on six cells (§5.4): six rows at 1 and 2 threads, three at 4 threads (S4 W4, S2 W3 and S3 W1 have no 4-thread run); the 8-thread rows are those of `timed_hav20a/b.json`; `eval_scal.txt` (from `tools/m2_eval_scal.py`) lists every cell and thread count, missing ones included |
+| `timed_diag_t4seg.json` | A separate S4 W4 diagnostic at 4 threads (not used by `tools/m2_eval_scal.py`) |
 | `hostload_hav20.csv`, `hostload_paar1.csv`, `hostload_w2f1.csv` | Host CPU load sampled during the runs (utc, total %, WSL %), used by the host-load validity rule |
-
 | `pilot20_p4a.json`, `pilot20_p4b.json` | Development probes that set the limits of the grouped layout (§4; `docs/SEARCH_SPACES.md`) |
 
 ### Supplementary runs on the server
 
-These runs used the AMD EPYC 7763 server (8 dedicated CPUs, 8 OpenMP threads) and the frozen method v20 and B2
-unchanged; `pql/m2_tpc.py` and `pql/m2_hb.py` are the drivers, and `tools/tpc_tabulate.py` tabulates them. The labels
+These runs used the AMD EPYC 7763 server (8 dedicated CPUs; 8 OpenMP threads for the timed runs, 3 for the untimed
+`wwork` and `overlap t10pairs` analyses) and the frozen method v20 and B2 unchanged; `pql/m2_tpc.py` and `pql/m2_hb.py` are the drivers, and `tools/tpc_tabulate.py` tabulates them. The labels
 T02–T14 and B03/B07 in the scripts and in `tpc_tab.json` name these measurements.
 
 | Result file | Command (after the data are prepared) | Paper |
 |---|---|---|
 | `hb_hb20s3c.json` | `HB_PQL=v20 python -m pql.m2_hb hb20s3c 8 hav20a,hav20b S3:W4` | Fixed routes vs. per-batch choice on S3 W4 (§5.5), reported apart from the i9 cells |
-| `tpc_reuse_t02.json` | `python -m pql.m2_tpc reuse t02 8 <19 W2 / W4 cells>` | B2 with kept counts answering exact repeats only vs. also deriving AND counts (§5.5) |
-| `tpc_wbase_t04.json` | `python -m pql.m2_tpc wbase t04 8 <28 W3 cells>` | B2's bit-sliced weighted pass vs. its own weighted pass (§5.5; `docs/SEARCH_SPACES.md`) |
-| `tpc_wwork_b03.json` | `python -m pql.m2_tpc wwork b03 3 <28 W3 cells>` | Rows added by plain weighted counting and by the weighted AND route, per cell (§3.3; no timing) |
-| `tpc_mem_t05t10.json` | `python -m pql.m2_tpc memov t05t10 8 <8 items> --overlap <76 cells>` | Peak memory of B2 and ParityQL on the largest items, one fresh process per item and system (§5.3) |
-| `tpc_overlap_t05t10.json`, `tpc_overlap_t10pairs.json` | the same job; `python -m pql.m2_tpc overlap t10pairs 3 <76 cells>` | Overlap of the recorded request sequences per workload (§2.4; a log analysis, no timing) |
-| `tpc_tab.json` | `python tools/tpc_tabulate.py` | Tabulations of committed results: per-workload, per-family and fixed-configuration views of the 76-cell result and absolute times per workload (§5.3), the best fixed route per workload (§5.5), and summaries of the runs above |
+| `tpc_reuse_t02.json` | `python -m pql.m2_tpc reuse t02 8 <19 items, e.g. S1:W2>` | B2 with kept counts answering exact repeats only vs. also deriving AND counts (§5.5) |
+| `tpc_wbase_t04.json` | `python -m pql.m2_tpc wbase t04 8 <28 cell names, e.g. S1>` | B2's bit-sliced weighted pass vs. its own weighted pass (§5.5; `docs/SEARCH_SPACES.md`) |
+| `tpc_wwork_b03.json` | `python -m pql.m2_tpc wwork b03 3 <28 cell names, e.g. S1>` | Rows added by plain weighted counting and by the weighted AND route, per cell (§3.3; no timing) |
+| `tpc_mem_t05t10.json` | `python -m pql.m2_tpc memov t05t10 8 <8 items, e.g. S3:W1> --overlap <76 items>` | Peak memory of B2 and ParityQL on the largest items, one fresh process per item and system (§5.3) |
+| `tpc_overlap_t05t10.json`, `tpc_overlap_t10pairs.json` | the same job; `python -m pql.m2_tpc overlap t10pairs 3 <76 items>` | Overlap of the recorded request sequences per workload (§2.4; a log analysis, no timing) |
+| `tpc_tab.json` | `python tools/tpc_tabulate.py` | Tabulations of committed results: per-workload, per-family and fixed-configuration views of the 76-cell result (§5.3), the best fixed route per workload (§5.5), and summaries of the runs above |
 
-The items of each run are stored in its result file (fields `cell` and `wl` of each row). The time of every cell of the
-76-cell comparison, for both systems and every timed block, is in `timed_hav20a.json` and `timed_hav20b.json`.
+The items of each run are stored in its result file (fields `cell` and `wl` of each row); the full item lists of the
+commands are the `cell:wl` pairs of those rows. Items are written as `<cell>:<workload>` for `reuse`, `mem` and
+`overlap`, and as bare cell names for `wbase` and `wwork` (their workload is W3). The drivers resume an existing result
+file of the same tag and skip its finished items, so use a new tag to re-run. The time of every cell of the 76-cell
+comparison, for both systems and every timed block, is in `timed_hav20a.json` and `timed_hav20b.json`; the absolute
+totals of §5.3 (one replay of all 76 cells) are summed from them by `tools/tpc_tabulate.py` into `paper/tpcnumbers.tex`.
 
 The prefix-tree statistic of §3.6 (0.41 loads per plain-counting read on the S3 W1 batch) is computed by the planner
-(`pql/andexec.py`, the trie plan of a batch) at run time and is not stored in a result file; it is recomputed by
-planning that batch on the S3 data.
+(`pql/andexec.py`, the trie plan of a batch). The overlap files store its two terms for S3 W1 (`walk_reads` = 521,613
+and `entries` = 1,282,284, ratio 0.407).
 
 ## Re-run the measurements
 

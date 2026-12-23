@@ -1343,8 +1343,7 @@ def test_r15_lean_moment_reuse_exact(th):
 
 @pytest.mark.parametrize("th", [1, 3])
 def test_r18_qg_identities_exact(th):
-    """Repair attempt 18: triple moments from pair summaries q and quadruple moments from triple summaries g (design review
-    #4) equal the direct AND counts; missing dependencies fall back; W2 / W4 end to end against B2."""
+    """Repair attempt 18: triple moments from pair summaries q and quadruple moments from triple summaries g equal the direct AND counts; missing dependencies fall back; W2 / W4 end to end against B2."""
     from pql import backends
     from pql.requests import gen
 
@@ -1422,7 +1421,7 @@ def test_f1_scalar_layer_on_fixed_routes_exact(th, route, kw):
 
 @pytest.mark.parametrize("route", ["v4", "direct", "proj", "trie", "andf", "b2"])
 def test_f1_unsorted_retained_singletons_and_deferred_parities(route):
-    """Freeze review F1 R1: (a) a retained moment call whose rows are not weight-sorted must not set a singleton count
+    """(a) a retained moment call whose rows are not weight-sorted must not set a singleton count
     from a pair's answer; (b) with W large enough for the moments-from-subset-parities gate, deferred parity retention
     (also next to route proj's own parity store) answers later moment calls exactly."""
     from pql import backends

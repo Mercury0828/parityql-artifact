@@ -1,6 +1,6 @@
-# Method versions, pilots and the repetition-target calibration (§5.7 of the paper)
+# Method versions, pilots and the repetition-target calibration (§5.2 of the paper)
 
-All numbers below come from the result files in `derisk/results/`; the paper's §5.7 summarises them.
+All numbers below come from the result files in `derisk/results/`; the paper's §5.2 summarises them.
 
 ## Method versions run on the 76 cells (Table "main" of the paper)
 | Version | Result files | Notes |
@@ -27,5 +27,6 @@ Files: `M2/cal12_t4{a,b}.json`, `M2/cal12_t12{a,b}.json`, `M2/cal12_t{4,12}_eval
 (evaluation: `tools/m2_cal12_eval.py`).
 
 ## Not part of the paper's comparisons
-S3 W4 has no fixed-route (H-b) runs: its run of the fixed-route driver stopped on a malformed line ending in the item
-list, and at several hours per route it was not repeated before the submission deadline.
+The original fixed-route (H-b) campaign on the i9 did not complete S3 W4: its run of the fixed-route driver stopped on
+a malformed line ending in the item list (`hb20_items.txt` lists 48 items; 47 have i9 results). S3 W4 was later run on
+the server (`hb_hb20s3c.json`, see the README) and is reported apart from the i9 cells.

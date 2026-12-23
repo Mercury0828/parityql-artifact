@@ -376,8 +376,8 @@ def _all_subsets_known(y, known, le2=False, wmax=12):
 
 
 def _walk_reads(batch):
-    """Raw column reads of a prefix walk over one batch (model of the executor's trie route, code review
-    #6): detector sequences walked in reverse; a distinct prefix of length >= 3 costs one read (it extends its kept
+    """Raw column reads of a prefix walk over one batch (model of the executor's trie route:
+    detector sequences walked in reverse; a distinct prefix of length >= 3 costs one read (it extends its kept
     parent), a distinct prefix of length 2 costs two (length-1 prefixes are not kept), a weight-1 request one."""
     pref = set()
     reads = 0

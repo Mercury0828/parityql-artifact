@@ -120,7 +120,7 @@ def main(tag, th, ha_tags, items):
                 times[k].append(t)
             labels[k] = sorted({c[0] for c in s.calls})
             del s
-            _beat()  # compute-os heartbeat between replays (outside the timed replay; no effect outside compute-os)
+            _beat()  # job-system heartbeat between replays (outside the timed replay; no effect outside the job system)
         med = {k: float(np.median(v)) for k, v in times.items()}
         fixed = [k for k in FIXED if k in med]
         bf = min(fixed, key=med.get)

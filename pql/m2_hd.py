@@ -24,7 +24,7 @@ Suites (prereg/M2.md §5):
 Protocol one discarded warm-up then HD_REPS = 5 timed repetitions per arm, the arms
 interleaved in a seeded order (seed 20261212); every run's count digest and estimator digest — warm-up included — must
 equal the first warm-up's, else the run stops (H-c). BK25: the full-vs-sampled decision for B0 / B1 is made once per arm
-from the whole sequence's predicted counting time (m2tools R3 #1).
+from the whole sequence's predicted counting time.
 
 Usage (timed numbers only under a machine-wide lock): python -m pql.m2_hd <tag> <threads> <suite:cell>...
 cells: SPECS names, `R2/<basis>/sample_<nn>`, or (bk25) d5pool5 / d5slice."""
@@ -96,7 +96,7 @@ def _sample_time(arm, cell, masks, exact, exact_w=None, wts=None):
         c, cw = _b0_counts(cell, sm, weights=wts)
         tot = time.perf_counter() - t0
         per = max(0.0, tot - prep) / max(1, len(sm) - 1)
-        t = prep + per * (len(masks) - 1)  # prep already holds one mask's counting work (m2tools R3 #3)
+        t = prep + per * (len(masks) - 1)  # prep already holds one mask's counting work
     else:
         t0 = time.perf_counter()
         c = backends.B1Session(cell, 1, 0).counter(sm)
@@ -252,7 +252,7 @@ def suite_bk25(cell, th):
     b2cfg = _b2_prepass(cell, th, gen_run)
 
     exact = backends.PQLSession(cell, th, 256, 8 * MiB, route="v4")
-    # m2tools R3 #1: the full-vs-sampled decision is made once per arm for the whole adaptive sequence. The sequence is
+    # The full-vs-sampled decision is made once per arm for the whole adaptive sequence. The sequence is
     # fixed by the exact counts, so one recorded pass of the exact session gives every call's masks; the arm is sampled
     # on every call iff the sum of its per-call predictions exceeds SLOW_MAX_S (the same rule as the other suites).
     calls = []
@@ -269,7 +269,7 @@ def suite_bk25(cell, th):
         """B0 / B1 driver for the adaptive W4p sequence: each call's counts come from the exact session (so the
         generator follows the same path); the arm's counting is measured in full on every call when the whole
         sequence's predicted counting time is <= SLOW_MAX_S, else on a validated 2 % sample of every call's masks and
-        extrapolated (one decision per arm, m2tools R3 #1)."""
+        extrapolated (one decision per arm)."""
 
         def __init__(self, arm):
             self.arm, self.total_secs, self.exact_secs = arm, 0.0, 0.0
@@ -334,7 +334,7 @@ def main(tag, th, items):
         one, meta = {"arms": suite_arms, "takou": suite_takou, "bk25": suite_bk25}[suite](cell, th)
         arms = ["B0", "B1", "B2", "PQL"]
         ref_d = None
-        for a in arms:  # warm-up: timings discarded, digests establish and check the reference (m2tools R3 #2)
+        for a in arms:  # warm-up: timings discarded, digests establish and check the reference
             _, _, dc, de, _ = one(a)
             if ref_d is None:
                 ref_d = (dc, de)

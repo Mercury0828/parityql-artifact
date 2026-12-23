@@ -18,7 +18,7 @@ workload) by an uncharged pre-pass, `b2_prepass2` in `pql/m1_timed.py`.
 | `walk` | last-detector-major (the order of the prefix walk) | all workloads |
 | `hyp` | hyperedge-major (needs the cell's support) | W1, W3 (single-batch path) |
 | `nlex`, `nloc` | the native raw-mask pass (`pql_direct`, the same no-sharing pass ParityQL uses) in `lex` / `loc` order | unweighted workloads |
-| `grp` | the grouped no-sharing pass (the grouped layout, at block max(b, 256); moments use the native `loc` pass) | unweighted workloads |
+| `grp` | the grouped no-sharing pass (the grouped layout; a parity call runs at block b if b ≥ 256 and at 1024 otherwise, so labels 0 and 64 run at 1024; moments use the native `loc` pass) | unweighted workloads |
 
 The single-batch path (W1, W3) searches `lex, loc, walk, hyp` and, for unweighted cells, adds `nlex, nloc, grp`
 (`pql/m1_timed.py`, `b2_orders`). The multi-batch path (W2, W4, through `backends.B2Session`) searches
@@ -27,35 +27,42 @@ The single-batch path (W1, W3) searches `lex, loc, walk, hyp` and, for unweighte
 **Popcount kernels** (`andexec.set_popcount`): `hs0` nibble lookup, `hs1` Harley–Seal. Both are searched for
 unweighted cells; weighted cells (W3) use `hs0`.
 
-**Block sizes** (64-bit words per block): 64, 256, 1024, and `0`, the mask-parallel variant (`M1_B2_MP=1`, the default).
+**Block sizes** (64-bit words per block): 64, 256, 1024, and `0`, the mask-parallel variant (`M1_B2_MP=1`, the default)
+of the ordinary unweighted passes. Two exceptions: on W3 label 0 runs the weighted pass at block 64, and in the `grp`
+order the parity calls of labels 0 and 64 run at block 1024 (its moments use the native pass) (`f.sig` in `pql/m1_timed.py`).
 
 **Search.** One warm-up run of the first order at block 256 sets the number of runs per configuration: three (median)
 if the warm-up took under 0.5 s, otherwise one. Then:
 
 1. every (order, kernel) pair is timed at block 256;
 2. the winning order and kernel are timed at blocks 64, 1024 and 0;
-3. every block whose time is within 2× the best is kept.
+3. every block of the winning order and kernel whose time is within 2× the best of them is kept (the other orders and
+   kernels are not carried forward).
 
 Configurations are judged by fully charged time (the time the timed comparison charges B2, including its per-batch
-request ordering or grouping). Every kept block is then timed in the measured comparison, and B2 is charged its best
-median. The chosen order, kernel, kept blocks and all pre-pass times are stored per row in the H-a result files
+request ordering or grouping). Every kept block is then timed in the measured comparison, except that a kept label
+whose physical execution equals that of an earlier label (same order, effective block and pass; `aliases_of` in
+`pql/m1_timed.py`) is measured once under the earlier label. B2 is charged its best median. The chosen order, kernel, kept blocks and the pre-pass time of every configuration (the median when three runs were
+made) are stored per row in the H-a result files
 (`derisk/results/M2/timed_hav20a.json`, `timed_hav20b.json`: fields `b2_order`, `b2_hs`, `b2_blocks`,
 `b2_prepass`).
 
 **W3 (weighted).** B2 XORs the raw columns of each request word by word in registers and, at every set bit, adds the
 shot's multiplicity row with the 16-bit-lane accumulators of ParityQL's weighted route, one set of counters per
 thread. The bit-sliced alternative (paper, §5.5) is `wbase` in `pql/m2_tpc.py`: it ANDs the XOR column of each request
-with the bit planes of the multiplicities (`planes_from_wsm`; four planes, since a multiplicity is at most 15) and is
+with the bit planes of the multiplicities (`planes_from_wsm`; as many planes as the bit length of the largest multiplicity, at most four since a multiplicity is
+at most 15, and four on all 28 measured cells) and is
 timed at blocks 256 and 1024. Its results are in `derisk/results/M2/tpc_wbase_t04.json`.
 
 ## Grouped layout: limits and their probes
 
-The grouped layout (`pql/backends.py`) is used only inside the operating range measured by the development probes in
+ParityQL's grouped paths (`pql/backends.py`) run at block max(session block, 256). Their use is limited by constants
+measured with the development probes in
 `derisk/results/M2/pilot20_p4a.json` and `pilot20_p4b.json` (driver `pql/m2_pilot20.py`, mode `p4`; 8 threads, 15 and
 7 repetitions; tuning data only). Each probe is one parity batch; the files store every repetition and the median of
-each pass: the native passes (`direct_mp|0` mask-parallel, `direct_bp|<b>` block-parallel), the prefix walk
-(`trie|<b>`), the group-parallel walk (`gtrie|<b>`) and the grouped no-sharing pass (`gdirect|<b>`), at blocks
-64, 256 and 1024.
+each of eleven alternatives: the native mask-parallel pass (`direct_mp|0`), the native block-parallel pass
+(`direct_bp|256`, `direct_bp|1024`), the prefix walk (`trie|256`, `trie|1024`), the group-parallel walk (`gtrie|64`,
+`gtrie|256`, `gtrie|1024`) and the grouped no-sharing pass (`gdirect|64`, `gdirect|256`, `gdirect|1024`).
 
 | Probe | Words W | Requests M | Mean weight (reads / M) | Grouped no-sharing pass vs. native pass |
 |---|---:|---:|---:|---|
@@ -73,15 +80,20 @@ Each probe is the W1 batch of a tuning cell (`pql/m2_probe.py`, `load_dev`). `S1
 materialised copies of the S1 or S4 detectors side by side, so the batch has 4 or 8 times as many requests; `S3T` is
 a tuning circuit of the S3 shape (d = 21, 21 rounds, SI1000 p = 0.001, 10⁶ shots, seed 2190), separate from the S3 data
 of the measured cells; `S1k4` and `S1k12` tile the S1 shot axis 4 and 12 times (4·10⁶ and 12·10⁶ shots, the same
-requests over wider columns). The constants are the extremes of the probes on which the grouped pass won:
+requests over wider columns). The size and mean-weight limits are the extremes of the probes on which the grouped
+pass won; the width limit lies between the widths that won and lost, and the request threshold of the group-parallel
+walk is a set threshold:
 
 | Constant (`pql/backends.py`) | Value | From |
 |---|---:|---|
-| `GROUP_MAX_WORDS` | 31,250 | won at W = 15,625, lost at W ≥ 62,500 |
-| `GDIRECT_MIN_M`, `GDIRECT_MAX_M` | 50,345, 424,895 | smallest (S1) and largest (S3T) winning M |
-| `GDIRECT_MW` | (1.744, 3.018) | smallest (S4x8) and largest (S3T) winning mean weight |
-| `GROUP_MIN_BLOCK` | 256 | the grouped passes run at block max(session block, 256); block 64 lost on every probe |
-| `GROUP_TRIE_MIN_M` | 100,000 | the group-parallel walk only on calls of at least this many requests (below: the grouped no-sharing pass) |
+| `GROUP_MAX_WORDS` | 31,250 | a threshold between W = 15,625 (won, except S4 below block 1024) and W ≥ 62,500 (lost); applies to both grouped paths |
+| `GDIRECT_MIN_M`, `GDIRECT_MAX_M` | 50,345, 424,895 | smallest (S1) and largest (S3T) winning M; limits of the grouped no-sharing fallback (`_gdirect_ok`) |
+| `GDIRECT_MW` | (1.744, 3.018) | smallest (S4x8) and largest (S3T) winning mean weight, rounded; same fallback |
+| `GROUP_MIN_BLOCK` | 256 | ParityQL's grouped passes run at block max(session block, 256); grouped block 64 lost on every probe |
+| `GROUP_TRIE_MIN_M` | 100,000 | set threshold: on the automatic route, the group-parallel walk only on calls of at least this many requests (below: the grouped no-sharing pass); a forced `trie` route ignores it |
 
 To calibrate the decision procedure on another machine, re-run the same probes (`python -m pql.m2_pilot20 p4 ...` on
 the tuning data) and the operation-cost measurements, and set these constants from the new medians.
+
+B2's `grp` order is searched on every unweighted cell without these shape limits; the limits restrict only
+ParityQL's own choice of the grouped paths.

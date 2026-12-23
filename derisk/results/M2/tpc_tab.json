@@ -525,12 +525,12 @@
     "B2": 157.62689148425127,
     "B2sc": 80.13122368115
    },
-   "source": "compute-os J-0686, AMD EPYC 7763"
+   "source": "server job J-0686, AMD EPYC 7763"
   }
  },
  "T02": {
   "n": 19,
-  "source": "compute-os J-0676, AMD EPYC 7763",
+  "source": "server job J-0676, AMD EPYC 7763",
   "gain_v20": {
    "geomean": 2.0917307945585013,
    "min": 0.9229337479601066,
@@ -785,6 +785,6 @@
    0.7440797673452431,
    0.9782534508525635
   ],
-  "source": "compute-os J-0767, AMD EPYC 7763 (counts only)"
+  "source": "server job J-0767, AMD EPYC 7763 (counts only)"
  }
 }

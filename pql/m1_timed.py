@@ -87,7 +87,7 @@ def run_single(cell, wl, th, beta, rng):
                     ref["c"] = c
                 assert np.array_equal(c, ref["c"])
                 return (t if SYM else s), s
-            if o in ("nlex", "nloc"):  # native raw-mask pass for B2 (m2tools R1)
+            if o in ("nlex", "nloc"):  # native raw-mask pass for B2
                 c, s = andexec.direct(cell.cols, K, arr, max(blk, 64), th, op=0, order_mode=1 if o == "nloc" else 0,
                                       par_mode=1 if blk == 0 else 0, kernel_only=True)
                 t = time.perf_counter() - t0
@@ -185,7 +185,7 @@ def run_single(cell, wl, th, beta, rng):
                                     r23=r23)
             s._pred = None
             c = s._compute(masks, arr, 0)
-            pr, instr = s._pred, s._instr_pending  # prediction-record instrumentation is not charged (m2tools R5)
+            pr, instr = s._pred, s._instr_pending  # prediction-record instrumentation is not charged
             if not hasattr(f, "sig"):
                 f.sig = backends.phys_signature(s)  # F7: from the warm-up (uncharged bookkeeping)
                 f.prej = list(getattr(s, "pair_rejects", ()))  # F11 (c): pair-route rejections (warm-up)

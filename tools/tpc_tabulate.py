@@ -82,7 +82,7 @@ for w, nm in (("W1", "One"), ("W2", "Two"), ("W3", "Three"), ("W4", "Four")):
 with open(os.path.join(ROOT, "paper", "tpcnumbers.tex"), "a", newline="\n") as fh:
     for k, v in amac.items():
         fh.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")
-# T06: S3 W4 completion run (compute-os J-0686, AMD EPYC 7763; reported separately, never pooled with the i9 rows)
+# T06: S3 W4 completion run (server job J-0686, AMD EPYC 7763; reported separately, never pooled with the i9 rows)
 p = os.path.join(M2, "hb_hb20s3c.json")
 if os.path.exists(p):
     r = json.load(open(p))["rows"][0]
@@ -96,12 +96,12 @@ if os.path.exists(p):
             "SthrSc": f2(r["gain_b2sc"]), "SthrPql": f"{med['v20']:.1f}", "SthrBtwo": f"{med['B2']:.0f}"}
     out["T06"]["s3w4_epyc"] = dict(row={k: r[k] for k in ("best_fixed", "ratio_bestfixed_over_v20",
                                                            "ci_bestfixed_over_v20", "gain_v20", "ci_v20", "gain_b2sc")},
-                                   median=med, source="compute-os J-0686, AMD EPYC 7763")
+                                   median=med, source="server job J-0686, AMD EPYC 7763")
     json.dump(out, open(os.path.join(M2, "tpc_tab.json"), "w"), indent=1)
     with open(os.path.join(ROOT, "paper", "tpcnumbers.tex"), "a", newline="\n") as fh:
         for k, v in smac.items():
             fh.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")
-# T02: exact-key reuse vs derivation (compute-os J-0676, AMD EPYC 7763; reported separately, never pooled)
+# T02: exact-key reuse vs derivation (server job J-0676, AMD EPYC 7763; reported separately, never pooled)
 p = os.path.join(M2, "tpc_reuse_t02.json")
 if os.path.exists(p):
     rr = json.load(open(p))["rows"]
@@ -109,7 +109,7 @@ if os.path.exists(p):
     st = lambda k: (g([r[k] for r in rr]), min(r[k] for r in rr), max(r[k] for r in rr))
     T2 = {k: st(k) for k in ("gain_v20", "gain_B2sc", "gain_B2x", "derive_over_exact")}
     T2["derive_ci_lo_min"] = min(r["ci_derive_over_exact"][0] for r in rr)
-    out["T02"] = dict(n=len(rr), source="compute-os J-0676, AMD EPYC 7763",
+    out["T02"] = dict(n=len(rr), source="server job J-0676, AMD EPYC 7763",
                       **{k: dict(geomean=v[0], min=v[1], max=v[2]) for k, v in T2.items() if isinstance(v, tuple)},
                       derive_ci_lo_min=T2["derive_ci_lo_min"])
     json.dump(out, open(os.path.join(M2, "tpc_tab.json"), "w"), indent=1)
@@ -288,7 +288,7 @@ if os.path.exists(p):
     out["B03"] = dict(n=len(ww), closure_ratio=[min(r["closure_ratio"] for r in ww), max(r["closure_ratio"] for r in ww)],
                       a_ratio=dict(geomean=g(ar), min=min(ar), max=max(ar)), a_ratio_rep=[min(rep), max(rep)],
                       a_ratio_surface=[min(srf), max(srf)], worse_frac=[min(wf), max(wf)],
-                      source="compute-os J-0767, AMD EPYC 7763 (counts only)")
+                      source="server job J-0767, AMD EPYC 7763 (counts only)")
     bm = {"WwN": str(len(ww)), "WwMin": f"{min(ar):.1f}", "WwMax": f"{max(ar):.0f}", "WwGeo": f"{g(ar):.1f}",
           "WwRepMin": f"{min(rep):.1f}", "WwRepMax": f"{max(rep):.1f}", "WwSurfMin": f"{min(srf):.0f}",
           "WwSurfMax": f"{max(srf):.0f}", "WwWorseMin": f"{100 * min(wf):.0f}", "WwWorseMax": f"{100 * max(wf):.0f}"}

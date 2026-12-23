@@ -17,7 +17,7 @@ ROUTES = {
     "pairs": dict(route="pairs"),
     "trie": dict(route="trie"),
     "proj": dict(route="proj"),
-    "and_keep": dict(route="andf", reuse=1),    # forced: no small-call / first-call gate (m2tools R1)
+    "and_keep": dict(route="andf", reuse=1),    # forced: no small-call / first-call gate
     "and_nokeep": dict(route="andf", reuse=0),
 }
 
