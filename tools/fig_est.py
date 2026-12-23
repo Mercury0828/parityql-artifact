@@ -2,7 +2,7 @@
 measured charged time of the same batch, the frozen method at its best block size, unweighted cells (batches answered
 from retained counts excluded; same selection as make_numbers.py HbEst*). Source: derisk/results/M2/timed_hav20{a,b,r}.json
 (`preds` records). Usage (repo root): python tools/fig_est.py"""
-import json, os
+import ast, json, os
 import matplotlib
 matplotlib.use("Agg")
 matplotlib.rcParams["pdf.fonttype"] = 42
@@ -19,12 +19,15 @@ for k, r in rows.items():
     if k[1] == "W3" or not r.get("v20"):
         continue
     blk = r["v20"].split("|")[1]
-    seen = set()
+    sg = ast.literal_eval(r["sigs"][r["v20"]]) if r.get("sigs") else None
+    # a batch accepted by the walk test but run as the grouped plain pass (fewer than 1e5 requests) is its own group
+    walked = bool(sg and sg[2] and sg[2][0][0] in ("trie", "gtrie"))
     for p in r.get("preds", []):
         if p[0] == "v20" and p[1] == blk and p[2] in ("direct", "trie", "proj", "pairs") and p[3] and p[4] > 0:
-            key = (p[2], round(p[3]))  # one point per distinct batch estimate of a cell (its median measured time)
-            pts.setdefault(p[2], {}).setdefault((k, key), []).append(p[4])
-STY = {"direct": ("o", "white", "plain"), "trie": ("s", "black", "prefix walk"), "proj": ("^", "0.5", "projection"),
+            rt = "grp" if p[2] == "trie" and not walked else p[2]
+            key = (rt, round(p[3]))  # one point per distinct batch estimate of a cell (its median measured time)
+            pts.setdefault(rt, {}).setdefault((k, key), []).append(p[4])
+STY = {"direct": ("o", "white", "plain"), "trie": ("s", "black", "prefix walk"), "grp": ("v", "white", "grouped pass"), "proj": ("^", "0.5", "projection"),
        "pairs": ("D", "0.8", "pairs")}
 plt.rcParams.update({"font.size": 7, "font.family": "serif", "axes.linewidth": 0.6})
 fig, (ax, bx) = plt.subplots(1, 2, figsize=(3.33, 1.95), gridspec_kw={"width_ratios": [1.55, 1]})
@@ -66,7 +69,7 @@ for f in (2 ** 0.5, 2 ** -0.5):
     bx.axhline(f, color="black", lw=0.4, ls="--")
 bx.set_yscale("log")
 bx.set_xticks(range(len(names)))
-bx.set_xticklabels([{"direct": "plain", "trie": "prefix", "proj": "proj.", "pairs": "pairs"}[r] for r in names],
+bx.set_xticklabels([{"direct": "plain", "trie": "prefix", "grp": "grouped", "proj": "proj.", "pairs": "pairs"}[r] for r in names],
                    rotation=35, ha="right", rotation_mode="anchor", fontsize=6)
 bx.set_xlim(-0.6, len(names) - 0.4)
 bx.set_ylabel("measured / estimated")

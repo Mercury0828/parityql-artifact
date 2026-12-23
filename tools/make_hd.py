@@ -52,7 +52,8 @@ def line(label, r):
     cells = [fs(r[a]["total_s"]) + ("$^\\dagger$" if sampled(r, a) else "") for a in ARMS]
     share = 100 * r["PQL"]["count_s"] / r["PQL"]["total_s"]
     return (f"{label} & " + " & ".join(cells) + f" & {fs(r['PQL']['post_s'])} & {fp(share)} & {fx(r['total_B1_over_PQL']['ratio'])}"
-            f" & {fx(r['total_B2_over_PQL']['ratio'])}\\\\")
+            + ("$^\\dagger$" if sampled(r, "B1") else "")
+            + f" & {fx(r['total_B2_over_PQL']['ratio'])}\\\\")
 
 
 def r2_line(label):
@@ -104,9 +105,11 @@ SYS, X, PCT, ETAL = r"\sys{}", r"$\times$", r"\%", r"et al.\ "
 if tak:
     b2 = [r["total_B2_over_PQL"]["ratio"] for r in tak]
     lo1 = big(floor_sig(min(r["total_B1_over_PQL"]["ratio"] for r in tak)))
-    S.append(f"The bootstrap of Takou {ETAL}counts every request again on each resample, so counting takes more than "
+    # B10: B1 / B0 times extrapolated from a 2 % sample are marked in the table and kept out of the text
+    b1txt = ("" if any(sampled(r, "B1") for r in tak) else f" and more than {lo1}{X} faster than B1")
+    S.append(f"The bootstrap of Takou {ETAL}asks for every request again on each resample, so counting takes more than "
              f"{math.floor(min(map(share, tak)))}{PCT} of the time of {SYS}. There, {SYS} is {fx(min(b2))}--{fx(max(b2))}"
-             f"{X} faster than B2 end to end and more than {lo1}{X} faster than B1.")
+             f"{X} faster than B2 end to end{b1txt}.")
 if arms:
     sh = [share(r) for r in arms]
     b1 = [r["total_B1_over_PQL"]["ratio"] for r in arms]
@@ -119,15 +122,21 @@ if arms:
     S.append(f"{lead}, B2 takes {min(b2):.2f} to {max(b2):.2f} times the time of {SYS}, and B1 takes {fx(min(b1))} to "
              f"{fx(max(b1))} times.")
 if bk:
-    S.append(f"On BK25, counting takes {share(bk):.0f}{PCT} of the time of {SYS}, and B2 and B1 take "
-             f"{fx(bk['total_B2_over_PQL']['ratio'])} and {fx(bk['total_B1_over_PQL']['ratio'])} times its end-to-end time.")
+    if sampled(bk, "B1"):
+        S.append(f"On BK25, counting takes {share(bk):.0f}{PCT} of the time of {SYS}, and B2 takes "
+                 f"{fx(bk['total_B2_over_PQL']['ratio'])} times its end-to-end time.")
+    else:
+        S.append(f"On BK25, counting takes {share(bk):.0f}{PCT} of the time of {SYS}, and B2 and B1 take "
+                 f"{fx(bk['total_B2_over_PQL']['ratio'])} and {fx(bk['total_B1_over_PQL']['ratio'])} times its end-to-end time.")
 allb1 = [r["total_B1_over_PQL"]["ratio"] for r in rows.values()]
 N_ITEMS = 25
 if allb1:
     G = g(allb1)
     over = f"all {len(allb1)} items" if len(allb1) == N_ITEMS else f"the {len(allb1)} of {N_ITEMS} items that ran"
-    S.append(f"Over {over}, B1 takes {fx(G)} times the end-to-end time of {SYS} (geometric mean), "
-             f"{'above' if G >= 10 else 'below'} our registered target of 10.")
+    nx = sum(sampled(r, "B1") for r in rows.values())
+    ext = f", {nx} of them with extrapolated B1 times" if nx else ""
+    S.append(f"Over {over}{ext}, B1 takes {fx(G)} times the end-to-end time of {SYS} in geometric mean, "
+             f"and our registered target for this ratio was 10.")
 # B6 DuckDB reference: the same W1 masks as the Arms suite's counting (digest-equal rows), 8 threads
 for key, f, nm in (("arms:R1-d7Z-r13", "dd36_D4_duckdb_R1-d7_at_q6_7-Z-r13.json", "R"),
                    ("arms:S1", "dd36_D4_duckdb_S1_p0.001.json", "S")):

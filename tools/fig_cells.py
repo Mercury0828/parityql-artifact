@@ -1,5 +1,5 @@
 """Fig. 3 (paper/figs/cells.pdf): per-cell speed-up of the frozen method over B2 with 95 % bootstrap intervals, grouped
-by workload; filled markers = originally sealed cohort. Source: derisk/results/M2/timed_hav20{a,b,r}.json (later tags
+by workload; filled markers = set-aside cells. Source: derisk/results/M2/timed_hav20{a,b,r}.json (later tags
 replace earlier rows). Usage (repo root): python tools/fig_cells.py"""
 import json, os, sys
 import matplotlib

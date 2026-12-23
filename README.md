@@ -32,6 +32,9 @@ and `derisk/results/M2/classify_m2.json`.
 - Ubuntu 24.04 under WSL2 (kernel 6.6), g++ 13.3, Python 3.12.3 with stim 1.16.0, numpy 2.5.5, scipy 1.18.1,
   pandas 3.1.1, pyarrow 26.0.1, matplotlib 3.11.2, duckdb 2.0.1, pytest 9.2.0.
 - The executor needs AVX2, BMI2 and POPCNT (`-march=native`).
+- A few later runs (marked in the paper and listed under "Supplementary runs on the server" below) use a server with
+  two AMD EPYC 7763 processors (64 cores each), on 8 dedicated CPUs with 8 OpenMP threads, with the same code, flags
+  and Python packages, built there with g++ 15.2. They are never pooled with the runs on the i9.
 - The W4p validation against pyGSTi (`pql/m1_w4p.py`) additionally needs pyGSTi at commit `fb136d6`
   (`pip install git+https://github.com/sandialabs/pyGSTi@fb136d6`).
 
@@ -68,6 +71,7 @@ python tools/make_hd.py        # paper/tables/hd.tex, paper/hdnumbers.tex (H-d, 
 python tools/make_resv.py      # paper/resvnumbers.tex (reserve view)
 python tools/make_review.py    # paper/reviewnumbers.tex, paper/tables/paar.tex (W2 first step, retention coverage, W3 ablation, Paar)
 python tools/fig_cells.py; python tools/fig_batches.py; python tools/fig_hb.py; python tools/fig_est.py
+python tools/tpc_tabulate.py  # paper/tpcnumbers.tex, derisk/results/M2/tpc_tab.json (views of §5.3, supplementary runs)
 python tools/m2_eval_hav20.py; python tools/m2_eval_resv20.py; python tools/m2_eval_scal.py
 ```
 
@@ -77,20 +81,41 @@ python tools/m2_eval_hav20.py; python tools/m2_eval_resv20.py; python tools/m2_e
 | `classify_m2.json` | Batch shapes of the 76 cells (Fig. of batches; originally sealed cohort) |
 | `timed_resv20.json`, `timed_resv20r.json`, `classify_resv.json` | Reserve view (9 held-out cells; `timed_resv20r` re-runs the two stages over the host-load limit) |
 | `timed_hav19a.json`, `timed_hav19ar.json`, `timed_hav19b.json`, `timed_ha1.json`, `timed_ha1b.json` | Earlier method versions v19 and v16 (Table of main results) |
-| `M1/timed_t8p5.json`, `M1/timed_t8p5b.json`, `M1/timed_t8p5d.json`, `M1/timed_t8p5e.json` | Pilots P5, P5', P5'' (and the re-run of a void stage of P5'') (§5.7) |
-| `timed_p6s1a.json`, `timed_p6s1b.json` | Pilot P6 (matched-layout gate on S4 W1, §5.7) |
-| `cal12_t4{a,b}.json`, `cal12_t12{a,b}.json`, `cal12_t{4,12}_eval.txt`, `timed_cal12f{4,12}.json` | Repetition-target calibration at 4 s and 12 s per series (§5.7) |
-| `timed_p7s1a.json`, `timed_p7s1b.json`, `timed_p7s2.json` | Pilot P7 on the 26 tuning cells (§5.7) |
+| `M1/timed_t8p5.json`, `M1/timed_t8p5b.json`, `M1/timed_t8p5d.json`, `M1/timed_t8p5e.json` | Pilots P5, P5', P5'' (and the re-run of a void stage of P5'') (§5.2) |
+| `timed_p6s1a.json`, `timed_p6s1b.json` | Pilot P6 (matched-layout gate on S4 W1, §5.2) |
+| `cal12_t4{a,b}.json`, `cal12_t12{a,b}.json`, `cal12_t{4,12}_eval.txt`, `timed_cal12f{4,12}.json` | Repetition-target calibration at 4 s and 12 s per series (§5.2) |
+| `timed_p7s1a.json`, `timed_p7s1b.json`, `timed_p7s2.json` | Pilot P7 on the 26 tuning cells (§5.2) |
 | `D1_diag_density.json`, `D1_diag_levels.json` | Firing rates and AND/XOR column densities (§2.4); per-level work of the Phase-0 diagnostics |
 | `M1/w4p_validate.json` | W4p against pyGSTi's frontier search on nine slices (§2.3) |
-| `hb_hb20.json`, `hb20_items.txt` | Fixed routes vs. per-batch choice (H-b (i)) |
+| `hb_hb20.json`, `hb20_items.txt` | Fixed routes vs. per-batch choice (H-b (i), §5.5); S3 W4 is in `hb_hb20s3c.json` (server, below) |
 | `oracle_hb20o.json`, `oracle_hb20o.log` | Per-batch oracle envelope (H-b (ii)) |
 | `hd_hd20.json`, `hd_hd20b.json`, `hd_hd20c.json` | End-to-end estimator times (H-d table) |
 | `dd36_D4_duckdb_*.json` | DuckDB reference |
 | `paar_paar1.json`, `paar_paar1b.json` | Paar's greedy XOR factorisation vs. plain execution on three W1 batches (Table paar; `pql/m2_paar.py`) |
 | `w2first_w2f1.json`, `w2first_w2f1b.json` | W2's first step (all single and pair AND counts) as one AND batch in each counting layer (§5.1; `pql/m2_w2first.py`) |
-| `timed_scal_t{1,2,4}.json`, `timed_diag_t4seg.json` | Exploratory thread scaling (not in the paper; `eval_scal.txt`) |
+| `timed_scal_t{1,2,4}.json`, `timed_diag_t4seg.json` | Thread scaling on six cells at 1, 2 and 4 threads (§5.4; the 8-thread rows are those of `timed_hav20a/b.json`; every cell and thread count in `eval_scal.txt`) |
 | `hostload_hav20.csv`, `hostload_paar1.csv`, `hostload_w2f1.csv` | Host CPU load sampled during the runs (utc, total %, WSL %), used by the host-load validity rule |
+
+| `pilot20_p4a.json`, `pilot20_p4b.json` | Development probes that set the limits of the grouped layout (§4; `docs/SEARCH_SPACES.md`) |
+
+### Supplementary runs on the server
+
+These runs used the AMD EPYC 7763 server (8 dedicated CPUs, 8 OpenMP threads) and the frozen method v20 and B2
+unchanged; `pql/m2_tpc.py` and `pql/m2_hb.py` are the drivers, and `tools/tpc_tabulate.py` tabulates them. The labels
+T02–T14 and B03/B07 in the scripts and in `tpc_tab.json` name these measurements.
+
+| Result file | Command (after the data are prepared) | Paper |
+|---|---|---|
+| `hb_hb20s3c.json` | `HB_PQL=v20 python -m pql.m2_hb hb20s3c 8 hav20a,hav20b S3:W4` | Fixed routes vs. per-batch choice on S3 W4 (§5.5), reported apart from the i9 cells |
+| `tpc_reuse_t02.json` | `python -m pql.m2_tpc reuse t02 8 <19 W2 / W4 cells>` | B2 with kept counts answering exact repeats only vs. also deriving AND counts (§5.5) |
+| `tpc_wbase_t04.json` | `python -m pql.m2_tpc wbase t04 8 <28 W3 cells>` | B2's bit-sliced weighted pass vs. its own weighted pass (§5.5; `docs/SEARCH_SPACES.md`) |
+| `tpc_wwork_b03.json` | `python -m pql.m2_tpc wwork b03 3 <28 W3 cells>` | Rows added by plain weighted counting and by the weighted AND route, per cell (§3.3; no timing) |
+| `tpc_mem_t05t10.json` | `python -m pql.m2_tpc memov t05t10 8 <8 items> --overlap <76 cells>` | Peak memory of B2 and ParityQL on the largest items, one fresh process per item and system (§5.3) |
+| `tpc_overlap_t05t10.json`, `tpc_overlap_t10pairs.json` | the same job; `python -m pql.m2_tpc overlap t10pairs 3 <76 cells>` | Overlap of the recorded request sequences per workload (§2.4; a log analysis, no timing) |
+| `tpc_tab.json` | `python tools/tpc_tabulate.py` | Tabulations of committed results: per-workload, per-family and fixed-configuration views of the 76-cell result and absolute times per workload (§5.3), the best fixed route per workload (§5.5), and summaries of the runs above |
+
+The items of each run are stored in its result file (fields `cell` and `wl` of each row). The time of every cell of the
+76-cell comparison, for both systems and every timed block, is in `timed_hav20a.json` and `timed_hav20b.json`.
 
 The prefix-tree statistic of §3.6 (0.41 loads per plain-counting read on the S3 W1 batch) is computed by the planner
 (`pql/andexec.py`, the trie plan of a batch) at run time and is not stored in a result file; it is recomputed by
@@ -117,7 +142,8 @@ Comments in the scripts refer to sections of the project's internal registration
 not part of this artifact; the rules that the paper relies on (cohorts, repetition rule, host-load rule, adoption rule)
 are stated in the paper itself.
 
-See `docs/PROTOCOL_HISTORY.md` for the method versions, pilots and calibration behind §5.7.
+See `docs/PROTOCOL_HISTORY.md` for the method versions, pilots and calibration behind §5.2, and `docs/SEARCH_SPACES.md`
+for B2's configuration search and the probes behind the grouped-layout limits.
 
 ## License
 

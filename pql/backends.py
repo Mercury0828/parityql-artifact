@@ -277,8 +277,12 @@ class PQLSession(_Base):
     def __init__(self, cell, threads, block, beta_bytes, reuse=1, gate_ns=2e6, cr=None, cs=None,
                  plan_ns_per_mask=300.0, plan_ratio=3.0, route="and", trie_ratio=0.5, proj_cost=10.0, proj_ratio=0.5, small_ns=None,
                  and_dfs=None, momret=None, cocount=None, qg=None, b2_order="nloc", r19=None, r20=None, r21=None, r22=None,
-                 r23=None):
+                 r23=None, derive=True):
         super().__init__(cell, threads, block)
+        # T02 ablation (2026-12-23, after the v20 freeze; default True = the frozen behaviour): derive=False
+        # answers moment (AND) calls from kept counts only on exact hits (the moment store, identical rows) and never
+        # derives them from parity counts (no positional suffix derivation, no Eq. mobius from kept parities)
+        self.derive = bool(derive)
         self.r19 = R19 if r19 is None else bool(r19)
         self.r20 = R20 if r20 is None else bool(r20)  # repair attempt 20 (v17)
         self.r21 = R21 if r21 is None else bool(r21)  # repair attempt 21 (v18)
@@ -290,6 +294,9 @@ class PQLSession(_Base):
         self._lvl_pairs = None  # repair attempt 18: (rows, AND counts) of the last small all-pair moment call
         self._lvl_trig = None  # repair attempt 18: (rows, g = c + 4 m) of the last small all-triple moment call
         self.momret = MOM_RET if momret is None else ("full" if momret is True else momret)
+        if not self.derive:  # code review: the ablation runs the lean layer only, without q/g summaries
+            if self.momret != "lean" or self.qg:  # not an assert: must hold under python -O (code review)
+                raise ValueError("derive=False needs momret='lean' and qg off")
         self.cocount = bool(CO_COUNT if cocount is None else cocount) and bool(self.momret)
         self._ms = None  # repair attempt 14: retained moment answers (andexec.MomStore, created on first use)
         self._ps = None  # repair attempt 14: retained parity answers (once the level pattern was observed)
@@ -690,7 +697,7 @@ class PQLSession(_Base):
                 if self._co_buf is not None:
                     self._ms.add(*self._co_buf, None)
                     self._co_buf = None
-            if MOM_FROM_PSTORE and self._mfp_possible():
+            if self.derive and MOM_FROM_PSTORE and self._mfp_possible():
                 # repair attempt 9: every parity answer feeds the moments-from-parities rule; repair attempt 11: the
                 # answer is only referenced here and indexed (charged) when the first moment call that passes the
                 # cost gate arrives, so a session that never uses it pays nothing for its retention
@@ -772,7 +779,7 @@ class PQLSession(_Base):
             o = len(lc) - M
             if np.array_equal(arr[M - 1], la[o + M - 1]) and np.array_equal(arr[0], la[o]):
                 fresh = True
-                if o > 0 and arr.shape[1] > 2 and arr[M - 1, 2] < 0:  # pairs (and singles) on a strict suffix
+                if self.derive and o > 0 and arr.shape[1] > 2 and arr[M - 1, 2] < 0:  # pairs (and singles) on a strict suffix
                     need = np.zeros(self.cell.n, np.uint8)
                     ls, cs = la[o:], np.ascontiguousarray(lc[o:], np.int64)
                     if L.pql_mfp_check(arr.ctypes.data, ls.ctypes.data, M, arr.shape[1], self._pop.ctypes.data,
@@ -969,11 +976,28 @@ class PQLSession(_Base):
             return np.zeros(0, np.int64)
         arr = andexec.mask_array(masks) if arr is None else arr
         t0, before = time.perf_counter(), self.count_secs + self.plan_secs
+        if self._v4l and not self.derive and self._pop is not None:
+            # T02 ablation (code review): the AND count of a single detector is its parity count, the same
+            # number, so exact singleton hits stay; every row of weight >= 2 is computed
+            M0 = len(masks)
+            sg = (arr[:M0, 1] < 0) if arr.shape[1] > 1 else np.ones(M0, bool)
+            idx = np.where(sg, arr[:M0, 0], 0)
+            hit = sg & (self._pop[idx] >= 0)
+            if hit.any():
+                out = np.zeros(M0, np.int64)
+                out[hit] = self._pop[idx[hit]]
+                if not hit.all():
+                    miss = np.nonzero(~hit)[0]
+                    out[miss] = np.asarray(self._compute([masks[i] for i in miss], np.ascontiguousarray(arr[miss]), 1),
+                                           np.int64)
+                self.calls.append(("mom_singles", 1, M0, int(hit.sum())))
+                self._charge(t0, before)
+                return out
         if self._v4l:
             last = self._last_parity
             # repair attempt 8 (c): native, parallel comparison with the preceding parity call + derivation
             same = False
-            if last is not None and last[0].shape == arr.shape:
+            if self.derive and last is not None and last[0].shape == arr.shape:
                 if self._pop is None:
                     self._pop = np.full(self.cell.n, -1, np.int64)
                 need = np.zeros(self.cell.n, np.uint8)
@@ -994,7 +1018,7 @@ class PQLSession(_Base):
                 self._pred = ("mom_from_parity", 0.0)
                 self._charge(t0, before)
                 return out
-            if (MOM_FROM_PSTORE and (self._ppend or (self._pstore is not None and len(self._pstore) > 0))
+            if (self.derive and MOM_FROM_PSTORE and (self._ppend or (self._pstore is not None and len(self._pstore) > 0))
                     and self._mfp_worth(arr[:len(masks)])):
                 # repair attempt 9: AND moments from the parities of all subsets (Walsh-Hadamard identity)
                 out, found = andexec.mom_from_pstore(self.pstore, arr, len(masks), self.cell.k, self.threads)

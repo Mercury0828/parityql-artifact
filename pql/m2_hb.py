@@ -28,6 +28,18 @@ FIXED = {"direct": dict(route="direct"), "pairs": dict(route="pairs"), "trie": d
          "proj": dict(route="proj"), "and_keep": dict(route="andf", reuse=1), "and_nokeep": dict(route="andf", reuse=0)}
 
 
+_BEATS = [0]
+
+
+def _beat():
+    _BEATS[0] += 1
+    try:
+        from cos_kit import job
+        job.heartbeat(_BEATS[0])
+    except Exception:
+        pass
+
+
 def ha_rows(tags):
     rows = {}
     for t in tags:
@@ -108,6 +120,7 @@ def main(tag, th, ha_tags, items):
                 times[k].append(t)
             labels[k] = sorted({c[0] for c in s.calls})
             del s
+            _beat()  # compute-os heartbeat between replays (outside the timed replay; no effect outside compute-os)
         med = {k: float(np.median(v)) for k, v in times.items()}
         fixed = [k for k in FIXED if k in med]
         bf = min(fixed, key=med.get)
