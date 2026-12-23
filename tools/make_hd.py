@@ -69,7 +69,7 @@ def r2_line(label):
 
 L = ["\\begin{table*}[t]", "\\centering",
      "\\caption{End-to-end time of three estimators (s, median of five runs) per counting layer; post: post-processing "
-     "time in the runs of \\sys{} (the same code runs and is timed with every layer); cnt.: share of counting in the time "
+     "time in the runs of \\sys{}; cnt.: share of counting in the time "
      "of \\sys{} (PQL). "
      f"R2: median over {len(R2S) or 20} samples, ratios as geometric means. $^\\dagger$: extrapolated from a seeded 2\\% "
      "sample of the requests (an estimate)." + (" Not run: not reached before the end of the measurement window." if len(rows) < 25 else "") + "}",
@@ -107,7 +107,7 @@ if tak:
     lo1 = big(floor_sig(min(r["total_B1_over_PQL"]["ratio"] for r in tak)))
     # B10: B1 / B0 times extrapolated from a 2 % sample are marked in the table and kept out of the text
     b1txt = ("" if any(sampled(r, "B1") for r in tak) else f" and more than {lo1}{X} faster than B1")
-    S.append(f"The bootstrap of Takou {ETAL}asks for every request again on each resample, so counting takes more than "
+    S.append(f"Our W3 asks for every request again on each resample, so counting takes more than "
              f"{math.floor(min(map(share, tak)))}{PCT} of the time of {SYS}. There, {SYS} is {fx(min(b2))}--{fx(max(b2))}"
              f"{X} faster than B2 end to end{b1txt}.")
 if arms:

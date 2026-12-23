@@ -126,6 +126,23 @@ The prefix-tree statistic of §3.6 (0.41 loads per plain-counting read on the S3
 (`pql/andexec.py`, the trie plan of a batch). The overlap files store its two terms for S3 W1 (`walk_reads` = 521,613
 and `entries` = 1,282,284, ratio 0.407).
 
+## Where to find what the paper points to
+
+The paper refers to this artifact for material that does not fit in its twelve pages:
+
+| Paper | In this artifact |
+|---|---|
+| §2.4 "the artifact plots every batch" | `paper/figs/batches.pdf` (from `tools/fig_batches.py` over `classify_m2.json`): size and mean weight of the 203 batches of the 76 cells |
+| §3.7 "the artifact gives the predicted copy cost" | `pql/backends.py`, `RET_NS_PER_B_SMALL`, `RET_NS_PER_B_LARGE`, `RET_LARGE_B` (copy model, ns per byte below and above 256 KiB) and `RET_MAX_FRAC` (retention adds at most 5 % to the call that produced the answers) |
+| §4.2 step 5 "the artifact gives this formula" | `pql/andexec.py`: the AND route runs if `(3 n3 / n2) * max(0, 3 CR - CS f2) > CC` per block word and kept pair, with `CR, CS, CC = 0.10, 1.26, 0.54` ns |
+| §4.4 grouped-layout probes; §5.1 B2 search space | `docs/SEARCH_SPACES.md`, `pilot20_p4a.json`, `pilot20_p4b.json` |
+| §5.2 results of every method version; calibration runs | `docs/PROTOCOL_HISTORY.md` and the result files listed above |
+| §5.3 time of every cell | `median` (per system and block size) and `gain` of each row of `timed_hav20a.json`, `timed_hav20b.json` |
+| §5.3 routes of every cell, held-out cells included | `preds` of each row of `timed_hav20a.json`, `timed_hav20b.json` and `timed_resv20.json` (route and estimates per batch) |
+| §5.5 measured against estimated time per cell and route | `paper/figs/est.pdf` (from `tools/fig_est.py` over the `preds` records) |
+| §5.3 items of the supplementary server runs | the server table below and `tpc_tab.json` |
+| §5.6 the SQL of the DuckDB reference | `pql/d4_duckdb.py` |
+
 ## Re-run the measurements
 
 The timing drivers need the data above and a quiet machine. Examples (8 threads, retention budget 8 MiB):
