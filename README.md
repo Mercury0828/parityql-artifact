@@ -148,10 +148,11 @@ The paper refers to this artifact for material that does not fit in its twelve p
 Figure 1 (system overview) and Figure 2 (three routes on the subsets of {a,b,c}) are drawings, and Tables 1 to 4 are set
 by hand in LaTeX around generated numbers. Their LaTeX sources are in `paper/src/`: `fig1.tex` with `fig1_defs.tex`
 (`pdflatex fig1_standalone.tex` renders Figure 1 on its own), `figure2_routes.tex`, `table1_data.tex`,
-`table2_workloads.tex`, `table3_routecost.tex` (work, extra memory and use of each route) and `table4_main.tex`. The
-numbers in them are macros from `paper/numbers.tex`, `paper/tpcnumbers.tex` and the other files written by the
-commands above; Table 1 also uses `data/MANIFEST.md` and `prereg/SPLIT.md`, and Table 2 uses `classify_m2.json` and the
-two overlap files of the server table.
+`table2_workloads.tex`, `table3_routecost.tex` (work, extra memory and use of each route) and `table4_main.tex`. Table 3
+is a qualitative summary of the routes of Section 3 (no measured numbers), and Table 4 takes its numbers from macros in
+`paper/numbers.tex` (from `tools/make_numbers.py`) and `paper/resvnumbers.tex` (from `tools/make_resv.py`). Tables 1 and 2 contain typed-in values: Table 1 from `data/MANIFEST.md`, `prereg/SPLIT.md` and the data
+sets themselves, and Table 2 from `classify_m2.json` (requests, calls and weights) and the two overlap files of the
+server table; regenerating the macros does not update them.
 
 ## Re-run the measurements
 
