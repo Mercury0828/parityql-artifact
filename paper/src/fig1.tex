@@ -1,0 +1,45 @@
+% Fig. 1 (fig:system); relative positioning and anchors only.
+\begin{tikzpicture}[
+  >={Stealth[length=1.2mm,width=0.9mm]}, line width=0.6pt, color=figtext,
+  ext/.style={draw=figextS, fill=figextF, line width=0.45pt, inner sep=0.8mm, align=center},
+  fn/.style={draw=fignewS, fill=fignewF, rounded corners=0.8mm, inner sep=0.6mm, align=center,
+    text width=32mm, minimum height=7.2mm, font=\figS},
+  kept/.style={draw=figkeptS, fill=figkeptF, rounded corners=0.8mm, line width=0.85pt, inner sep=1mm,
+    align=center, text width=33mm, font=\figS},
+  lab/.style={font=\figA, inner sep=0.4pt}]
+  \node[ext, minimum width=84mm, minimum height=4.6mm, font=\figP] (est) {\textbf{Noise estimator}};
+  \node[fn, anchor=north west] (choose) at ($(est.south west)+(1.3mm,-4.6mm)$)
+    {{\figP\textbf{Choose a route}}\\from batch statistics};
+  \node[fn, below=2.0mm of choose] (exec) {{\figP\textbf{Execute the route}}\\on the remaining requests};
+  \coordinate (kc) at ($(est.east |- choose.north)!0.5!(est.east |- exec.south) + (-1.3mm,0)$);
+  \node[kept, anchor=east, minimum height=16.4mm] (kept) at (kc)
+    {{\figP\textbf{Kept counts}}\\[0.5mm]
+     $c_{\{1\}}=2,\, c_{\{2\}}=1,\, c_{\{1,2\}}=1$\\[0.3mm]
+     $m_{\{1,2\}}=(2+1-1)/2=\mathbf{1}$\\[0.5mm]
+     \textbf{no column reads}};
+  \coordinate (ftop) at ($(choose.north)+(0,1.1mm)$);
+  \coordinate (fbot) at ($(exec.south)+(0,-2.0mm)$);
+  \coordinate (fl) at ($(choose.west)+(-1.1mm,0)$);
+  \coordinate (fr) at ($(kept.east)+(1.1mm,0)$);
+  \node[inner sep=0.8pt, anchor=east] (flab) at ($(fr |- fbot)+(-2mm,0)$)
+    {{\figP\textbf{\sys{}}}{\figA\ $\cdot$ charged time per batch}};
+  \draw[figframe, line width=0.6pt, dash pattern=on 2.5pt off 1.7pt]
+    (flab.west |- fbot) -- (fl |- fbot) -- (fl |- ftop) -- (fr |- ftop) -- (fr |- fbot) -- (flab.east |- fbot);
+  \node[ext, anchor=north west, minimum width=84mm, minimum height=12.2mm] (data)
+    at ($(est.south west |- fbot)+(0,-4.6mm)$) {};
+  \node[align=center, anchor=center, text width=50mm, font=\figS] at ($(data.west)!0.31!(data.east)$)
+    {{\figP\textbf{Detector columns of the bit matrix}}\\[0.3mm]one bit per shot, and only $s_3$ has $x_1{=}x_2{=}1$};
+  \node[anchor=center, font=\figA, inner sep=0pt] at ($(data.west)!0.81!(data.east)$)
+    {\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}l@{\hspace{2.6mm}}c@{\hspace{2.6mm}}c@{\hspace{2.6mm}}c@{}}
+     & $s_1$ & $s_2$ & $\boldsymbol{s_3}$\\
+     $x_1$ & 1 & 0 & \textbf{1}\\
+     $x_2$ & 0 & 0 & \textbf{1}\end{tabular}};
+  \draw[->] (choose.north |- est.south) -- (choose.north |- ftop)
+    node[pos=0.5, right=0.8mm, lab] {batch of parity or AND requests};
+  \coordinate (rx) at ($(kept.north)+(8mm,0)$);
+  \draw[->] (rx |- kept.north) -- (rx |- est.south) node[pos=0.62, left=0.8mm, lab] {counts};
+  \draw[->] (choose.east) -- (kept.west |- choose) node[midway, above=0.3mm, lab] {lookups};
+  \draw[->] (exec.east) -- (kept.west |- exec) node[midway, above=0.3mm, lab] {new counts};
+  \draw[->] (choose) -- (exec);
+  \draw[->] (exec.south) -- (exec.south |- data.north) node[pos=0.6, right=0.8mm, lab] {column reads if needed};
+\end{tikzpicture}

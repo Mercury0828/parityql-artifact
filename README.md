@@ -137,11 +137,21 @@ The paper refers to this artifact for material that does not fit in its twelve p
 | §4.2 step 5 "the artifact gives this formula" | `pql/andexec.py`: the AND route runs if `(3 n3 / n2) * max(0, 3 CR - CS f2) > CC` per block word and kept pair, with `CR, CS, CC = 0.10, 1.26, 0.54` ns |
 | §4.4 grouped-layout probes; §5.1 B2 search space | `docs/SEARCH_SPACES.md`, `pilot20_p4a.json`, `pilot20_p4b.json` |
 | §5.2 results of every method version; calibration runs | `docs/PROTOCOL_HISTORY.md` and the result files listed above |
-| §5.3 time of every cell | `median` (per system and block size) and `gain` of each row of `timed_hav20a.json`, `timed_hav20b.json` |
-| §5.3 routes of every cell, held-out cells included | `preds` of each row of `timed_hav20a.json`, `timed_hav20b.json` and `timed_resv20.json` (route and estimates per batch) |
+| §5.3 time of every cell | `median` of each row of `timed_hav20a.json`, `timed_hav20b.json` (per system and block size; `median[b2]` and `median[v20]` at the best block) and `gain_v20` (the speed-up of the paper) |
+| §5.3 routes of every cell, held-out cells included | the `sigs` entries `v20|b<block>` of each row of `timed_hav20a.json`, `timed_hav20b.json`, `timed_resv20.json` and `timed_resv20r.json` (the replacement rows of the two re-run stages): the executed route of every batch (`PQLw`, the weighted AND route, for W3); `preds` adds the route estimates of the unweighted batches and is empty for W3 |
 | §5.5 measured against estimated time per cell and route | `paper/figs/est.pdf` (from `tools/fig_est.py` over the `preds` records) |
-| §5.3 items of the supplementary server runs | the server table below and `tpc_tab.json` |
+| §5.3 items of the supplementary server runs | the server table above and `tpc_tab.json` |
 | §5.6 the SQL of the DuckDB reference | `pql/d4_duckdb.py` |
+
+## Figures 1 and 2 and the hand-set tables
+
+Figure 1 (system overview) and Figure 2 (three routes on the subsets of {a,b,c}) are drawings, and Tables 1 to 4 are set
+by hand in LaTeX around generated numbers. Their LaTeX sources are in `paper/src/`: `fig1.tex` with `fig1_defs.tex`
+(`pdflatex fig1_standalone.tex` renders Figure 1 on its own), `figure2_routes.tex`, `table1_data.tex`,
+`table2_workloads.tex`, `table3_routecost.tex` (work, extra memory and use of each route) and `table4_main.tex`. The
+numbers in them are macros from `paper/numbers.tex`, `paper/tpcnumbers.tex` and the other files written by the
+commands above; Table 1 also uses `data/MANIFEST.md` and `prereg/SPLIT.md`, and Table 2 uses `classify_m2.json` and the
+two overlap files of the server table.
 
 ## Re-run the measurements
 

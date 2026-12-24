@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 
 rows = json.load(open("derisk/results/M2/hb_hb20.json"))["rows"]
 ARMS = [("direct", "plain"), ("pairs", "pairs"), ("trie", "prefix\nwalk"), ("proj", "proj."),
-        ("and_keep", "AND\nkeep"), ("and_nokeep", "AND\nno keep"), ("best", "best\nfixed"), ("B2", "B2"),
+        ("and_keep", "AND\nkeep"), ("and_nokeep", "AND\nno\nkeep"), ("best", "best\nfixed"), ("B2", "B2"),
         ("B2sc", "B2 +\nreuse")]
 MK = {"W1": ("o", "white"), "W2": ("s", "black"), "W4": ("^", "0.55")}
 plt.rcParams.update({"font.size": 7, "font.family": "serif", "axes.linewidth": 0.6})
@@ -37,7 +37,7 @@ ax.minorticks_off()
 ax.set_ylabel("time relative to ParityQL")
 ax.set_xticks(range(len(ARMS)))
 ax.set_xticklabels([l for _, l in ARMS])
-ax.tick_params(axis="x", length=0, labelsize=6)
+ax.tick_params(axis="x", length=0, labelsize=7)
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
 ax.legend(loc="upper right", frameon=False, handletextpad=0.2, borderaxespad=0.1, ncol=3, columnspacing=0.8)

@@ -1,4 +1,4 @@
-"""Fig. 2 (paper/figs/batches.pdf): every batch of every benchmark cell as (requests in the batch, mean request
+"""Artifact figure (paper/figs/batches.pdf, cited in Section 2.4): every batch of every benchmark cell as (requests in the batch, mean request
 weight), one panel per workload; parity batches filled, AND batches open. Source: derisk/results/M2/classify_m2.json
 (per-call request counts and column reads per word, from the recorded native request streams).
 Usage: python tools/fig_batches.py"""
