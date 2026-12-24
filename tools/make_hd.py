@@ -67,13 +67,13 @@ def r2_line(label):
             f" & {fx(g([r['total_B2_over_PQL']['ratio'] for r in rr]))}\\\\")
 
 
-L = ["\\begin{table*}[t]", "\\centering",
+L = ["\\begin{table}[t]", "\\centering",
      "\\caption{End-to-end time of three estimators (s, median of five runs) per counting layer; post: post-processing "
      "time in the runs of \\sys{}; cnt.: share of counting in the time "
      "of \\sys{} (PQL). "
      f"R2: median over {len(R2S) or 20} samples, ratios as geometric means. $^\\dagger$: extrapolated from a seeded 2\\% "
      "sample of the requests (an estimate)." + (" Not run: not reached before the end of the measurement window." if len(rows) < 25 else "") + "}",
-     "\\label{tab:hd}", "\\small", "\\setlength{\\tabcolsep}{6pt}",
+     "\\label{tab:hd}", "\\scriptsize", "\\setlength{\\tabcolsep}{2pt}",
      "\\begin{tabular}{@{}llrrrrrrrr@{}}", "\\toprule",
      "Estim. & Cell & B0 & B1 & B2 & \\sys{} & post & cnt.\\% & B1/PQL & B2/PQL\\\\", "\\midrule",
      line("Arms & R1 d7 $Z$ r13", rows.get("arms:R1-d7Z-r13")),
@@ -82,7 +82,7 @@ L = ["\\begin{table*}[t]", "\\centering",
      line("Takou & R1 d7 $Z$ r13", rows.get("takou:R1-d7Z-r13")),
      line("& S1", rows.get("takou:S1")),
      line("BK25 & R1 d5 pool", rows.get("bk25:d5pool5")),
-     "\\bottomrule", "\\end{tabular}", "\\end{table*}"]
+     "\\bottomrule", "\\end{tabular}", "\\end{table}"]
 open("paper/tables/hd.tex", "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n")
 
 # macros and generated sentences (bounds rounded outward: "at least" floors, "at most" ceils; review)
@@ -123,8 +123,7 @@ if arms:
              f"{fx(max(b1))} times.")
 if bk:
     if sampled(bk, "B1"):
-        S.append(f"On BK25, counting takes {share(bk):.0f}{PCT} of the time of {SYS}, and B2 takes "
-                 f"{fx(bk['total_B2_over_PQL']['ratio'])} times its end-to-end time.")
+        S.append(f"On BK25, counting takes {share(bk):.0f}{PCT} of the time of {SYS}.")
     else:
         S.append(f"On BK25, counting takes {share(bk):.0f}{PCT} of the time of {SYS}, and B2 and B1 take "
                  f"{fx(bk['total_B2_over_PQL']['ratio'])} and {fx(bk['total_B1_over_PQL']['ratio'])} times its end-to-end time.")

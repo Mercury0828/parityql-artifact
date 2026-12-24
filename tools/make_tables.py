@@ -61,14 +61,14 @@ for (c, wl), r in rows.items():
         by[wl][NAMES.get(p[0], p[0])] += 1
     for x in labels:
         if x.startswith("mom_from_parit"):
-            by[wl]["AND from retained parity counts"] += 1
+            by[wl]["AND from kept parity counts"] += 1
         if x == "mom_store":
-            by[wl]["AND from retained AND counts"] += 1
+            by[wl]["AND from kept AND counts"] += 1
         if x.startswith("and"):
             by[wl]["AND route"] += 1
 allr = sorted({k for v in by.values() for k in v})
 L = ["\\begin{table}[t]", "\\centering",
-     "\\caption{Data passes by route and batches answered from retained counts, per workload, at the best block size of "
+     "\\caption{Data passes by route and batches answered from kept counts, per workload, at the best block size of "
      "\\sys{}. A batch can appear in several rows. W3 uses the weighted AND route.}",
      "\\label{tab:routes}", "\\footnotesize",
      "\\begin{tabular}{@{}l" + "r" * 3 + "@{}}", "\\toprule", "Route & W1 & W2 & W4\\\\", "\\midrule"]
